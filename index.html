@@ -1,0 +1,2372 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ระบบกองอำนวยการ — กีฬานักเรียนกลุ่มโรงเรียนศรีเสาวภาค 2569</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" crossorigin="anonymous"></script>
+<style>
+  :root {
+    --font-display: 'Mali', 'Leelawadee UI', 'Tahoma', sans-serif;
+    --font-body: 'Mali', 'Leelawadee UI', 'Tahoma', sans-serif;
+
+    /* Cheerful Bright School Sports Theme (WCAG AA+) */
+    --bg: #F4F9FF;
+    --surface: #FFFFFF;
+    --surface-2: #F8FBFF;
+    --surface-hover: #EDF5FF;
+    --border: #D6E6FA;
+    --border-strong: #93B8E8;
+
+    --text: #16243D;
+    --text-muted: #4A607A;
+    --text-subtle: #647B96;
+
+    --brand: #0369A1;
+    --brand-mid: #0284C7;
+    --brand-soft: #E0F2FE;
+    --accent: #C2410C;
+    --accent-bright: #F59E0B;
+    --accent-soft: #FEF3C7;
+
+    --cheer: #7C3AED;
+    --cheer-soft: #F3E8FF;
+    --teal: #0D9488;
+    --teal-soft: #CCFBF1;
+    --success: #047857;
+    --success-soft: #D1FAE5;
+    --danger: #B91C1C;
+    --danger-soft: #FEE2E2;
+
+    --input-bg: #FFFFFF;
+    --score-cell-bg: #FFFDF0;
+    --avg-bg: #FEF3C7;
+    --avg-text: #92400E;
+    --rank-bg: #E0F2FE;
+    --rank-text: #075985;
+
+    --shadow-sm: 0 2px 6px rgba(3, 105, 161, 0.06);
+    --shadow-md: 0 8px 24px rgba(3, 105, 161, 0.08);
+    --radius-sm: 11px;
+    --radius-md: 15px;
+    --radius-lg: 20px;
+  }
+
+  [data-font="sarabun"] {
+    --font-display: 'TH SarabunPSK', 'TH Sarabun New', 'Sarabun', 'Tahoma', sans-serif;
+    --font-body: 'TH SarabunPSK', 'TH Sarabun New', 'Sarabun', 'Tahoma', sans-serif;
+  }
+  [data-font="sarabun"] body {
+    font-size: 19px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0B1220;
+    --surface: #111B2E;
+    --surface-2: #17233B;
+    --surface-hover: #1E2D4A;
+    --border: #253656;
+    --border-strong: #475F8A;
+
+    --text: #F1F5F9;
+    --text-muted: #CBD5E1;
+    --text-subtle: #94A3B8;
+
+    --brand: #1E3A63;
+    --brand-mid: #2A528A;
+    --brand-soft: #172B49;
+    --accent: #FBBF24;
+    --accent-bright: #F59E0B;
+    --accent-soft: #3B2808;
+
+    --cheer: #C4B5FD;
+    --cheer-soft: #2B1A4E;
+    --teal: #2DD4BF;
+    --teal-soft: #0F3532;
+    --success: #34D399;
+    --success-soft: #0A3327;
+    --danger: #F87171;
+    --danger-soft: #451515;
+
+    --input-bg: #0D1626;
+    --score-cell-bg: #162033;
+    --avg-bg: #3B2808;
+    --avg-text: #FDE68A;
+    --rank-bg: #172B49;
+    --rank-text: #93C5FD;
+
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-padding-top: 88px; }
+  body {
+    font-family: var(--font-body);
+    font-size: 16px;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding-bottom: 64px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .num { font-variant-numeric: tabular-nums; }
+  h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; }
+
+  :focus-visible {
+    outline: 2.5px solid #2563EB;
+    outline-offset: 2px;
+  }
+  [data-theme="dark"] :focus-visible { outline-color: #60A5FA; }
+
+  /* HERO HEADER */
+  .topbar {
+    background: linear-gradient(135deg, #075985 0%, #0369A1 55%, #0F766E 100%);
+    color: #FFFFFF;
+    padding: 20px 28px;
+    border-bottom: 5px solid #FBBF24;
+  }
+  .topbar-inner {
+    max-width: 1380px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    flex: 1 1 320px;
+  }
+  .brand-lockup > div { min-width: 0; }
+  .brand-emblem {
+    width: 50px;
+    height: 50px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #FDE047, #F59E0B);
+    color: #78350F;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  }
+  .topbar h1 {
+    font-size: clamp(20px, 2.2vw, 25px);
+    font-weight: 600;
+    letter-spacing: 0.1px;
+    line-height: 1.3;
+  }
+  .topbar h1 span { color: #FEF08A; }
+  .topbar .sub { font-size: 14.5px; color: #E0F2FE; margin-top: 2px; font-weight: 500; }
+  .topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .status-pill {
+    background: rgba(6, 78, 59, 0.65);
+    border: 1px solid rgba(167, 243, 208, 0.6);
+    color: #FFFFFF;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #34D399; }
+  .theme-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    touch-action: manipulation;
+    transition: background 0.15s;
+  }
+  .theme-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+  /* STICKY NAV */
+  .nav-shell {
+    background: var(--surface);
+    border-bottom: 1.5px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: var(--shadow-sm);
+  }
+  .nav-wrap {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    overflow-x: auto;
+    gap: 4px;
+    scrollbar-width: thin;
+  }
+  .tab-btn {
+    min-height: 50px;
+    border: none;
+    background: transparent;
+    padding: 12px 16px;
+    font-family: var(--font-display);
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    touch-action: manipulation;
+    transition: color 0.15s, background 0.15s, border-color 0.15s;
+  }
+  .tab-btn:hover { color: var(--text); background: var(--surface-hover); }
+  .tab-btn[aria-selected="true"] {
+    color: var(--brand);
+    border-bottom-color: var(--accent-bright);
+    background: var(--surface-2);
+  }
+  [data-theme="dark"] .tab-btn[aria-selected="true"] { color: #FDE68A; }
+  .tab-badge {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--surface-hover);
+    color: var(--text-muted);
+  }
+  .tab-btn[aria-selected="true"] .tab-badge {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  /* CONTAINER */
+  .container { max-width: 1380px; margin: 24px auto 0; padding: 0 20px; }
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.18s ease-out; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 22px 24px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow-md);
+  }
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1.5px solid var(--border);
+  }
+  .card-header h2 { font-size: 20px; font-weight: 700; color: var(--text); }
+  .card-header .hint { font-size: 14.5px; color: var(--text-muted); margin-top: 4px; }
+
+  /* KPI GRID */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .kpi-top { display: flex; justify-content: space-between; align-items: center; }
+  .kpi .k-label { font-size: 14.5px; color: var(--text-muted); font-weight: 600; }
+  .kpi-icon { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; }
+  .kpi-icon.teal { background: var(--teal-soft); color: var(--teal); }
+  .kpi-icon.gold { background: var(--accent-soft); color: var(--accent); }
+  .kpi-icon.navy { background: var(--brand-soft); color: var(--brand); }
+  .kpi-icon.purple { background: var(--cheer-soft); color: var(--cheer); }
+  [data-theme="dark"] .kpi-icon.navy { color: #93C5FD; }
+  .kpi .k-val { font-family: var(--font-display); font-size: 26px; font-weight: 700; color: var(--text); line-height: 1.25; }
+  .kpi .k-val.sm { font-size: 18px; }
+  .progress-track { height: 8px; background: var(--surface-hover); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #0D9488, #10B981); border-radius: 999px; transition: width 0.25s ease; }
+
+  /* BUTTONS */
+  .btn-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn {
+    min-height: 44px;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 0 15px;
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    touch-action: manipulation;
+    transition: transform 0.1s, opacity 0.15s, background 0.15s;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: #0369A1; color: #FFFFFF; }
+  .btn-png { background: #C2410C; color: #FFFFFF; }
+  .btn-success { background: #047857; color: #FFFFFF; }
+  .btn-outline { background: var(--surface); color: var(--text); border: 1.5px solid var(--border-strong); }
+  .btn-outline:hover { background: var(--surface-hover); }
+  .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1.5px solid transparent; }
+  .btn-danger:hover { border-color: var(--danger); }
+
+  /* TABLES */
+  .table-wrap {
+    overflow-x: auto;
+    padding: 10px;
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  th, td {
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    padding: 10px 8px;
+    text-align: center;
+    vertical-align: middle;
+  }
+  th:last-child, td:last-child { border-right: none; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: var(--surface-2); }
+
+  th {
+    background: var(--brand);
+    color: #FFFFFF;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .purple-table th { background: #7C3AED; }
+  th.sub-th {
+    background: var(--brand-soft);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+    padding: 8px 6px;
+  }
+  .purple-table th.sub-th { background: var(--cheer-soft); }
+  td.left { text-align: left; padding-left: 14px; font-weight: 700; }
+  td.score-cell { padding: 5px 4px; background: var(--score-cell-bg); }
+  td.avg-cell { background: var(--avg-bg); font-weight: 800; font-size: 16.5px; color: var(--avg-text); }
+  td.rank-cell { background: var(--rank-bg); font-weight: 800; font-size: 16.5px; color: var(--rank-text); }
+
+  input[type="number"].score-in {
+    width: 66px;
+    min-height: 40px;
+    padding: 4px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    background: var(--input-bg);
+    font-variant-numeric: tabular-nums;
+  }
+  input[type="number"].score-in:hover { border-color: var(--border-strong); }
+  input[type="number"].score-in:focus { border-color: #2563EB; }
+
+  input[type="text"], input[type="search"], select {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--text);
+    background: var(--input-bg);
+  }
+  input[type="text"]:hover, select:hover { border-color: var(--border-strong); }
+
+  /* PODIUM */
+  .podium-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 18px; }
+  .podium-card { border-radius: var(--radius-md); padding: 14px 18px; border: 1.5px solid var(--border); background: var(--surface-2); }
+  .podium-card.p1 { background: var(--accent-soft); border-color: var(--accent-bright); }
+  .podium-card.p2 { background: var(--surface-2); border-color: var(--border-strong); }
+  .podium-card.p3 { background: var(--surface-2); border-color: #EA580C; }
+  .p-rank { font-family: var(--font-display); font-size: 13.5px; font-weight: 700; color: var(--text-muted); }
+  .p-school { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--text); margin-top: 4px; }
+  .p-score { font-size: 14.5px; font-weight: 700; color: var(--accent); margin-top: 2px; }
+
+  /* EVENT ENTRY GRID (Simplified without student name) */
+  .events-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 18px; }
+  .ev-box { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+  .ev-box-head {
+    background: var(--surface-2);
+    border-bottom: 1.5px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .ev-box-head h3 { font-size: 16px; font-weight: 700; color: var(--text); }
+  .ev-tag { font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--surface-hover); color: var(--text-muted); white-space: nowrap; }
+  .ev-tag.done { background: var(--success-soft); color: var(--success); }
+  .ev-box-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+
+  .place-row {
+    display: grid;
+    grid-template-columns: 126px 1fr 130px;
+    gap: 8px;
+    align-items: center;
+  }
+  .place-lbl { font-family: var(--font-display); font-size: 13px; font-weight: 700; padding: 8px; border-radius: 8px; text-align: center; }
+  .place-lbl.r1 { background: var(--accent-soft); color: var(--avg-text); }
+  .place-lbl.r2 { background: var(--surface-hover); color: var(--text); }
+  .place-lbl.r3 { background: #FFEDD5; color: #9A3412; }
+  [data-theme="dark"] .place-lbl.r3 { background: #431D08; color: #FDBA74; }
+
+  /* MATCH BRACKET RECORDER */
+  .sub-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .sub-tab-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    touch-action: manipulation;
+    transition: all 0.15s;
+  }
+  .sub-tab-btn:hover { border-color: var(--border-strong); color: var(--text); }
+  .sub-tab-btn.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #FFFFFF;
+  }
+  .sub-tab-btn.active .tab-badge {
+    background: rgba(255, 255, 255, 0.22);
+    color: #FDE68A;
+  }
+
+  .match-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    display: grid;
+    grid-template-columns: 155px 1fr 140px;
+    gap: 12px;
+    align-items: center;
+  }
+  .match-card.final-match { border-color: var(--accent-bright); background: var(--accent-soft); }
+  .match-card.third-match { border-color: #10B981; background: var(--success-soft); }
+  .match-meta { display: flex; flex-direction: column; gap: 3px; }
+  .match-num { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--brand); }
+  [data-theme="dark"] .match-num { color: #93C5FD; }
+  .match-time { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+
+  .match-versus {
+    display: grid;
+    grid-template-columns: 1fr 56px 24px 56px 1fr;
+    gap: 8px;
+    align-items: center;
+  }
+  .team-pick-btn {
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    touch-action: manipulation;
+    transition: all 0.15s;
+  }
+  .team-pick-btn:hover:not(:disabled) { border-color: #2563EB; background: var(--brand-soft); }
+  .team-pick-btn:disabled { opacity: 0.55; cursor: not-allowed; font-weight: 500; font-style: italic; }
+  .team-pick-btn.winner {
+    background: #047857;
+    border-color: #047857;
+    color: #FFFFFF;
+  }
+  .team-pick-btn.loser {
+    opacity: 0.65;
+  }
+  .vs-colon { text-align: center; font-weight: 800; color: var(--text-muted); font-size: 18px; }
+  input[type="number"].m-score {
+    width: 56px;
+    min-height: 42px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text);
+    background: var(--input-bg);
+    font-variant-numeric: tabular-nums;
+  }
+  .bracket-stack { display: flex; flex-direction: column; gap: 10px; }
+  .round-divider {
+    font-family: var(--font-display);
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-top: 8px;
+    padding-left: 4px;
+  }
+  @media (max-width: 920px) {
+    .match-card { grid-template-columns: 1fr; }
+    .match-versus { grid-template-columns: 1fr 52px 18px 52px 1fr; }
+  }
+  @media (max-width: 600px) {
+    .match-versus { grid-template-columns: 1fr; }
+    input[type="number"].m-score { width: 100%; }
+  }
+
+  /* ANNOUNCER VIEW */
+  .announcer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 14px; }
+  .ann-card { border: 1.5px solid var(--border); border-radius: var(--radius-md); padding: 16px 18px; background: var(--surface-2); }
+  .ann-card h4 { font-size: 16.5px; font-weight: 700; color: var(--text); border-bottom: 1.5px solid var(--border); padding-bottom: 8px; margin-bottom: 10px; }
+  .ann-line { font-size: 16px; margin-bottom: 5px; color: var(--text); }
+  .ann-line strong { color: var(--brand); }
+  [data-theme="dark"] .ann-line strong { color: #FDE68A; }
+  .ann-empty { color: var(--text-subtle); font-style: italic; font-size: 14.5px; }
+
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .filter-bar select, .filter-bar input { max-width: 280px; }
+
+  /* SCHOOL LINK BUTTON & MODAL */
+  .school-link-btn {
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    margin: -6px -8px;
+    border-radius: 8px;
+    text-align: left;
+    touch-action: manipulation;
+    transition: background 0.15s, color 0.15s;
+  }
+  .school-link-btn:hover { background: var(--brand-soft); color: var(--brand-mid); }
+  [data-theme="dark"] .school-link-btn:hover { color: #93C5FD; }
+  .school-link-hint { font-size: 12.5px; font-weight: 600; color: var(--text-subtle); padding: 2px 8px; border-radius: 999px; background: var(--surface-hover); }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.58);
+    z-index: 150;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overscroll-behavior: contain;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-dialog {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: 920px;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    overflow: hidden;
+  }
+  .modal-head { background: var(--brand); color: #FFFFFF; padding: 16px 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .modal-head h3 { font-size: 19px; font-weight: 700; color: #FFFFFF; }
+  .modal-close {
+    min-width: 44px; min-height: 44px; border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF; font-size: 20px; font-weight: 700; cursor: pointer; display: grid; place-items: center;
+  }
+  .modal-close:hover { background: rgba(255, 255, 255, 0.24); }
+  .modal-body { padding: 20px 22px; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 18px; }
+  .modal-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .m-stat { background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 14px; text-align: center; }
+  .m-stat .ms-lbl { font-size: 13.5px; color: var(--text-muted); font-weight: 600; }
+  .m-stat .ms-val { font-family: var(--font-display); font-size: 24px; font-weight: 700; margin-top: 2px; }
+  .modal-sec-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+  .judge-mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 8px; }
+  .jm-cell { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 6px; text-align: center; }
+  .jm-name { font-size: 12px; color: var(--text-muted); line-height: 1.25; }
+  .jm-score { font-size: 16px; font-weight: 800; color: var(--text); margin-top: 4px; }
+  .modal-foot {
+    padding: 14px 22px; border-top: 1.5px solid var(--border); background: var(--surface-2);
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px; background: #0F172A; color: #FFFFFF;
+    padding: 12px 20px; border-radius: 12px; font-weight: 600; font-size: 14.5px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25); z-index: 200;
+    opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 0.2s, transform 0.2s;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* ==================== PRINT-3X ISOLATION & SHEET STYLES ==================== */
+  #print3x-root { display: none; }
+
+  .p3x-sheet, .p3x-sheet * {
+    font-family: 'TH SarabunPSK', 'TH Sarabun New', 'Sarabun', 'Tahoma', sans-serif !important;
+    font-synthesis: none;
+  }
+  .p3x-sheet {
+    color: #000000;
+    background: #FFFFFF;
+    line-height: 1.42;
+    padding: 20px 24px;
+    font-size: 16pt;
+  }
+  .p3x-header {
+    text-align: center;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 2.5px solid #0E2A4D;
+  }
+  .p3x-header.purple { border-bottom-color: #4C1D95; }
+  .p3x-header h1 {
+    font-size: 20pt;
+    font-weight: 700;
+    color: #0E2A4D;
+    padding: 2px 0;
+    line-height: 1.3;
+  }
+  .p3x-header.purple h1 { color: #4C1D95; }
+  .p3x-header p { font-size: 15pt; color: #1E293B; margin-top: 2px; }
+  .p3x-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15pt;
+    margin-bottom: 14px;
+  }
+  .p3x-table th, .p3x-table td {
+    border: 1px solid #64748B;
+    padding: 4px 5px;
+    text-align: center;
+    vertical-align: middle;
+    line-height: 1.35;
+  }
+  .p3x-table th { background: #0E2A4D; color: #FFFFFF; font-weight: 700; font-size: 15pt; }
+  .p3x-table.purple th { background: #4C1D95; }
+  .p3x-table th.sub { background: #EBF2FC; color: #000000; font-size: 14pt; }
+  .p3x-table.purple th.sub { background: #F3E8FF; }
+  .p3x-table td.left { text-align: left; padding-left: 10px; font-weight: 700; }
+  .p3x-table td.avg { background: #FEF3C7; font-weight: 700; color: #78350F; }
+  .p3x-table td.rnk { background: #EBF2FC; font-weight: 700; color: #1E3A8A; }
+  .p3x-podium {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .p3x-pbox {
+    border: 1.5px solid #94A3B8;
+    border-radius: 8px;
+    padding: 8px 12px;
+    background: #F8FAFC;
+  }
+  .p3x-pbox.p1 { background: #FEF3C7; border-color: #D97706; }
+  .p3x-pbox .lbl { font-size: 14pt; font-weight: 700; color: #334155; }
+  .p3x-pbox .val { font-size: 17pt; font-weight: 700; color: #000000; margin-top: 2px; }
+  .p3x-pbox .sc { font-size: 14.5pt; font-weight: 700; color: #92400E; }
+  .p3x-sig {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 18px;
+    padding-top: 10px;
+    font-size: 16pt;
+    color: #000000;
+    break-inside: avoid;
+  }
+  .p3x-sig-col { text-align: center; flex: 1; }
+  .p3x-ann-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .p3x-ann-box {
+    border: 1px solid #94A3B8;
+    border-radius: 6px;
+    padding: 8px 12px;
+    background: #FFFFFF;
+    break-inside: avoid;
+  }
+  .p3x-ann-box h4 { font-size: 16pt; font-weight: 700; color: #0E2A4D; border-bottom: 1px solid #CBD5E1; padding-bottom: 3px; margin-bottom: 5px; }
+  .p3x-ann-box div { font-size: 15pt; margin-bottom: 2px; }
+
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body.printing-print3x { background: #FFFFFF !important; padding: 0 !important; margin: 0 !important; }
+    body.printing-print3x > *:not(#print3x-root) { display: none !important; }
+    body.printing-print3x > #print3x-root { display: block !important; width: 100% !important; }
+    .p3x-sheet { padding: 0 !important; }
+    thead { display: table-header-group; }
+    tr, .p3x-pbox, .p3x-sig, .p3x-ann-box { break-inside: avoid; page-break-inside: avoid; }
+  }
+
+  @media (max-width: 720px) {
+    .topbar { padding: 16px; }
+    .container { padding: 0 12px; }
+    .card { padding: 16px; }
+    .events-grid, .announcer-grid { grid-template-columns: 1fr; }
+    .place-row { grid-template-columns: 1fr; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+    .place-lbl { text-align: left; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-lockup">
+      <div class="brand-emblem" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+        </svg>
+      </div>
+      <div>
+        <h1>ระบบกองอำนวยการ <span>กีฬานักเรียนกลุ่มโรงเรียนศรีเสาวภาค 2569</span></h1>
+        <div class="sub">24 – 25 ธันวาคม 2569 ณ สนามกีฬาโรงเรียนวัดลำบัว • พิมพ์ A4 &amp; บันทึกเป็นรูปภาพ (.PNG) ได้ทุกหน้า</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div class="status-pill" aria-live="polite" id="saveStatus">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>บันทึกอัตโนมัติ (ออฟไลน์ 100%)</span>
+      </div>
+      <button type="button" class="theme-btn" id="linkFileBtn" onclick="linkAutoSaveFile()" aria-label="ผูกไฟล์บันทึกถาวรลงเครื่อง">
+        <span aria-hidden="true">💾</span>
+        <span id="linkFileText">ผูกไฟล์เซฟลงเครื่อง</span>
+      </button>
+      <button type="button" class="theme-btn" id="fontToggle" onclick="toggleFont()" aria-label="สลับฟอนต์ระหว่างฟอนต์น่ารักมะลิและฟอนต์สารบรรณ">
+        <span aria-hidden="true">🔤</span>
+        <span id="fontText">ฟอนต์: สารบรรณ</span>
+      </button>
+      <button type="button" class="theme-btn" id="themeToggle" onclick="toggleTheme()" aria-label="สลับโหมดสีสว่างหรือสีเข้ม">
+        <span id="themeIcon" aria-hidden="true">🌙</span>
+        <span id="themeText">โหมดมืด</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-shell" aria-label="เมนูหลักระบบกองอำนวยการ">
+  <div class="nav-wrap" role="tablist">
+    <button type="button" class="tab-btn" role="tab" id="t-dashboard" aria-selected="true" aria-controls="tab-dashboard" onclick="switchTab('dashboard', this)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      ภาพรวมและเหรียญรางวัล
+    </button>
+    <button type="button" class="tab-btn" role="tab" id="t-parade" aria-selected="false" aria-controls="tab-parade" onclick="switchTab('parade', this)">
+      ขบวนพาเหรด <span class="tab-badge">8 กรรมการ</span>
+    </button>
+    <button type="button" class="tab-btn" role="tab" id="t-cheer" aria-selected="false" aria-controls="tab-cheer" onclick="switchTab('cheer', this)">
+      กองเชียร์ <span class="tab-badge">8 กรรมการ</span>
+    </button>
+    <button type="button" class="tab-btn" role="tab" id="t-athletics" aria-selected="false" aria-controls="tab-athletics" onclick="switchTab('athletics', this)">
+      กรีฑา <span class="tab-badge num" id="badge-ath">0/8</span>
+    </button>
+    <button type="button" class="tab-btn" role="tab" id="t-team" aria-selected="false" aria-controls="tab-team" onclick="switchTab('team', this)">
+      กีฬาทีม <span class="tab-badge num" id="badge-team">0/6</span>
+    </button>
+    <button type="button" class="tab-btn" role="tab" id="t-announce" aria-selected="false" aria-controls="tab-announce" onclick="switchTab('announce', this)">
+      ประกาศผลและเกียรติบัตร <span class="tab-badge num" id="badge-cert">0</span>
+    </button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- ==================== TAB 1: DASHBOARD ==================== -->
+  <section id="tab-dashboard" class="panel active" role="tabpanel" aria-labelledby="t-dashboard">
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-top">
+          <span class="k-label">ความคืบหน้าการบันทึกผล</span>
+          <span class="kpi-icon teal" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </span>
+        </div>
+        <div class="k-val num" id="kpiDone">0 / 16 รายการ</div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="kpiBar" style="width:0%"></div></div>
+      </div>
+
+      <div class="kpi">
+        <div class="kpi-top">
+          <span class="k-label">รายการรางวัลพร้อมออกเกียรติบัตร</span>
+          <span class="kpi-icon gold" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </span>
+        </div>
+        <div class="k-val num" id="kpiCerts">0 รายการ</div>
+      </div>
+
+      <div class="kpi">
+        <div class="kpi-top">
+          <span class="k-label">ชนะเลิศขบวนพาเหรด</span>
+          <span class="kpi-icon navy" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+          </span>
+        </div>
+        <div class="k-val sm" id="kpiParade">รอผลคะแนน</div>
+      </div>
+
+      <div class="kpi">
+        <div class="kpi-top">
+          <span class="k-label">ชนะเลิศกองเชียร์</span>
+          <span class="kpi-icon purple" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </span>
+        </div>
+        <div class="k-val sm" id="kpiCheer">รอผลคะแนน</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>ตารางสรุปรางวัลรวมทั้ง 8 โรงเรียน</h2>
+          <div class="hint">คลิกชื่อโรงเรียนเพื่อดูรายละเอียดคะแนนทุกรายการ • ส่งออกเป็นรูปภาพ (.PNG) หรือพิมพ์ A4 ได้ทันที</div>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-png" onclick="exportReportPNG('medals')">บันทึกรูปภาพ (.PNG)</button>
+          <button type="button" class="btn btn-primary" onclick="printReportA4('medals')">พิมพ์ / PDF (A4)</button>
+          <button type="button" class="btn btn-success" onclick="exportCertCSV()">ส่งออก CSV</button>
+          <button type="button" class="btn btn-outline" onclick="exportBackupJSON()">สำรองข้อมูล</button>
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('importFile').click()">นำเข้าข้อมูล</button>
+          <input type="file" id="importFile" accept=".json" style="display:none" aria-label="เลือกไฟล์สำรองข้อมูล JSON" onchange="importBackupJSON(event)">
+          <button type="button" class="btn btn-danger" onclick="resetAllData()">ล้างข้อมูล</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:76px;">อันดับ</th>
+              <th>โรงเรียน</th>
+              <th style="width:140px; background:#B45309;">ชนะเลิศ (ทอง)</th>
+              <th style="width:150px; background:#475569;">รองฯ อันดับ 1 (เงิน)</th>
+              <th style="width:160px; background:#9A3412;">รองฯ อันดับ 2 (ทองแดง)</th>
+              <th style="width:120px;">รวมรางวัล</th>
+            </tr>
+          </thead>
+          <tbody id="medalBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: PARADE ==================== -->
+  <section id="tab-parade" class="panel" role="tabpanel" aria-labelledby="t-parade">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>รวมคะแนนการประกวดขบวนพาเหรด (เต็ม 100 คะแนน)</h2>
+          <div class="hint">ตอนพิมพ์หรือส่งออกรูปภาพ ระบบจะแสดงเป็น <strong>"กรรมการคนที่ 1 – 8"</strong> โดยไม่แสดงชื่อ ผอ. เพื่อความเหมาะสม</div>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-png" onclick="exportReportPNG('parade')">บันทึกรูปภาพ (.PNG)</button>
+          <button type="button" class="btn btn-primary" onclick="printReportA4('parade')">พิมพ์ / PDF (A4 แนวนอน)</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="paradeTable"></table>
+      </div>
+      <div class="podium-grid" id="paradePodium"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: CHEER ==================== -->
+  <section id="tab-cheer" class="panel" role="tabpanel" aria-labelledby="t-cheer">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>รวมคะแนนการประกวดกองเชียร์ (เพลงบังคับ 50 + ตลอดวัน 50 = 100 คะแนน)</h2>
+          <div class="hint">ตอนพิมพ์หรือส่งออกรูปภาพ ระบบจะแสดงเป็น <strong>"กรรมการคนที่ 1 – 8"</strong> โดยไม่แสดงชื่อ ผอ. เพื่อความเหมาะสม</div>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-png" onclick="exportReportPNG('cheer')">บันทึกรูปภาพ (.PNG)</button>
+          <button type="button" class="btn btn-primary" onclick="printReportA4('cheer')">พิมพ์ / PDF (A4 แนวนอน)</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="cheerTable" class="purple-table"></table>
+      </div>
+      <div class="podium-grid" id="cheerPodium"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: ATHLETICS ==================== -->
+  <section id="tab-athletics" class="panel" role="tabpanel" aria-labelledby="t-athletics">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>บันทึกผลการแข่งขันกรีฑา ประเภทลู่และลาน (8 รายการ)</h2>
+          <div class="hint">เลือกโรงเรียนที่ได้รับรางวัลและบันทึกเวลา/ระยะทาง (ชื่อนักเรียนตรวจสอบจากใบส่งตัวเพื่อออกเกียรติบัตรภายหลัง)</div>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-png" onclick="exportReportPNG('athletics')">บันทึกรูปภาพ (.PNG)</button>
+          <button type="button" class="btn btn-primary" onclick="printReportA4('athletics')">พิมพ์ / PDF (A4)</button>
+        </div>
+      </div>
+      <div class="events-grid" id="athleticsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: TEAM SPORTS ==================== -->
+  <section id="tab-team" class="panel" role="tabpanel" aria-labelledby="t-team">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>ตารางแข่งขันและบันทึกผลทีละคู่ (ดึงสายการแข่งขันจากสูจิบัตร)</h2>
+          <div class="hint">กรอกสกอร์หรือคลิกชื่อทีมผู้ชนะแต่ละคู่ → <strong>ระบบส่งผู้ชนะเข้ารอบต่อไปและสรุปอันดับ 1–4 ให้อัตโนมัติทันที!</strong></div>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-png" onclick="exportReportPNG('bracket', activeBracketId)">บันทึกรูปสายนี้ (.PNG)</button>
+          <button type="button" class="btn btn-primary" onclick="printReportA4('bracket', activeBracketId)">พิมพ์สายนี้ (A4)</button>
+          <button type="button" class="btn btn-outline" onclick="exportReportPNG('team')">รูปรวมกีฬาทีม 6 รายการ</button>
+          <button type="button" class="btn btn-outline" onclick="printReportA4('team')">พิมพ์รวม 6 รายการ</button>
+        </div>
+      </div>
+      <div class="sub-tabs" id="teamSubTabs" role="tablist" aria-label="เลือกชนิดกีฬาทีม"></div>
+      <div id="teamBracketContainer"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 6: ANNOUNCE & CERTS ==================== -->
+  <section id="tab-announce" class="panel" role="tabpanel" aria-labelledby="t-announce">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>หน้าจอประกาศผลสำหรับพิธีกร (ครบทั้ง 16 รายการ)</h2>
+          <div class="hint">ตัวอักษรใหญ่ อ่านออกไมค์บนเวทีได้ทันที • ส่งออกเป็นรูปภาพส่งเข้ากลุ่ม LINE หรือพิมพ์ A4 ได้เลย</div>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-png" onclick="exportReportPNG('announce')">บันทึกรูปภาพประกาศผล (.PNG)</button>
+          <button type="button" class="btn btn-primary" onclick="printReportA4('announce')">พิมพ์ใบประกาศผล (A4)</button>
+          <button type="button" class="btn btn-success" onclick="exportCertCSV()">ส่งออก CSV เกียรติบัตร</button>
+        </div>
+      </div>
+      <div class="announcer-grid" id="announcerGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>ตารางสรุปข้อมูลสำหรับฝ่ายรางวัลและเกียรติบัตร</h2>
+          <div class="hint">กรองดูรายโรงเรียนหรือค้นหารายการได้ทันที และส่งออกเป็นไฟล์ CSV หรือรูปภาพได้</div>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <select id="certSchoolFilter" aria-label="กรองเกียรติบัตรตามโรงเรียน" onchange="refreshSummaries()">
+          <option value="">แสดงทุกโรงเรียน (8 โรงเรียน)</option>
+        </select>
+        <input type="search" id="certSearchInput" aria-label="ค้นหารายการแข่งขัน" placeholder="ค้นหารายการกีฬา หรือชื่อโรงเรียน..." oninput="refreshSummaries()">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:58px;">ที่</th>
+              <th>รายการแข่งขัน / กิจกรรม</th>
+              <th style="width:175px;">ระดับรางวัล</th>
+              <th>โรงเรียน</th>
+              <th style="width:155px;">คะแนน / สถิติ</th>
+            </tr>
+          </thead>
+          <tbody id="certTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- SCHOOL DETAIL MODAL -->
+<div class="modal-backdrop" id="schoolModal" role="dialog" aria-modal="true" aria-labelledby="schoolModalTitle" onclick="if(event.target===this) closeSchoolModal()">
+  <div class="modal-dialog">
+    <div class="modal-head">
+      <h3 id="schoolModalTitle">รายละเอียดคะแนนโรงเรียน</h3>
+      <button type="button" class="modal-close" onclick="closeSchoolModal()" aria-label="ปิดหน้าต่างรายละเอียด">&times;</button>
+    </div>
+    <div class="modal-body" id="schoolModalBody"></div>
+    <div class="modal-foot">
+      <span class="hint">ตอนส่งออกรูปภาพ/พิมพ์ จะแสดงเป็น "กรรมการคนที่ 1–8" (ไม่ระบุชื่อ ผอ.)</span>
+      <div class="btn-group">
+        <button type="button" class="btn btn-png" id="schoolPngBtn">บันทึกรูปภาพ (.PNG)</button>
+        <button type="button" class="btn btn-primary" id="schoolPrintBtn">พิมพ์ / PDF (A4)</button>
+        <button type="button" class="btn btn-success" id="schoolExportBtn">ส่งออก CSV</button>
+        <button type="button" class="btn btn-outline" onclick="closeSchoolModal()">ปิด</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIRECT-BODY PRINT-3X ISOLATION ROOT -->
+<div id="print3x-root" aria-hidden="true"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const STORAGE_KEY = 'srisaowaphak_sports_2569_v1';
+const THEME_KEY = 'srisaowaphak_theme_v1';
+const FONT_KEY = 'srisaowaphak_font_v1';
+
+const SCHOOLS = [
+  'โรงเรียนวัดลำบัว',
+  'โรงเรียนบ้านคลองห้าฯ',
+  'โรงเรียนวัดราษฎร์บำรุง',
+  'โรงเรียนวัดหนองโรง',
+  'โรงเรียนวัดคลองห้า',
+  'โรงเรียนอนุบาลหนองแคฯ',
+  'โรงเรียนวัดกุ่มหักฯ',
+  'โรงเรียนวัดหนองตะเฆ่'
+];
+
+const SCHOOLS_U15 = ['โรงเรียนวัดหนองตะเฆ่', 'โรงเรียนวัดราษฎร์บำรุง'];
+
+const DIRECTORS = [
+  { id: 0, anon: 'กรรมการ<br>คนที่ 1', anonPlain: 'กรรมการคนที่ 1', label: 'ผอ.1 นายอำนาจ (วัดราษฎร์ฯ)', short: 'ผอ. 1<br>นายอำนาจ<br>(วัดราษฎร์ฯ)' },
+  { id: 1, anon: 'กรรมการ<br>คนที่ 2', anonPlain: 'กรรมการคนที่ 2', label: 'ผอ.2 น.ส.วรนิษฐา (อนุบาลฯ)', short: 'ผอ. 2<br>น.ส.วรนิษฐา<br>(อนุบาลฯ)' },
+  { id: 2, anon: 'กรรมการ<br>คนที่ 3', anonPlain: 'กรรมการคนที่ 3', label: 'ผอ.3 น.ส.กันตนา (วัดหนองตะเฆ่)', short: 'ผอ. 3<br>น.ส.กันตนา<br>(วัดหนองตะเฆ่)' },
+  { id: 3, anon: 'กรรมการ<br>คนที่ 4', anonPlain: 'กรรมการคนที่ 4', label: 'ผอ.4 น.ส.สุวรรณี (วัดลำบัว)', short: 'ผอ. 4<br>น.ส.สุวรรณี<br>(วัดลำบัว)' },
+  { id: 4, anon: 'กรรมการ<br>คนที่ 5', anonPlain: 'กรรมการคนที่ 5', label: 'ผอ.5 นายบุญส่ง (บ้านคลองห้าฯ)', short: 'ผอ. 5<br>นายบุญส่ง<br>(บ้านคลองห้าฯ)' },
+  { id: 5, anon: 'กรรมการ<br>คนที่ 6', anonPlain: 'กรรมการคนที่ 6', label: 'ผอ.6 น.ส.จินตนา (วัดหนองโรง)', short: 'ผอ. 6<br>น.ส.จินตนา<br>(วัดหนองโรง)' },
+  { id: 6, anon: 'กรรมการ<br>คนที่ 7', anonPlain: 'กรรมการคนที่ 7', label: 'ผอ.7 นายณพัชรกรณ์ (วัดคลองห้า)', short: 'ผอ. 7<br>นายณพัชรกรณ์<br>(วัดคลองห้า)' },
+  { id: 7, anon: 'กรรมการ<br>คนที่ 8', anonPlain: 'กรรมการคนที่ 8', label: 'ผอ.8 น.ส.เสาวรส (วัดกุ่มหักฯ)', short: 'ผอ. 8<br>น.ส.เสาวรส<br>(วัดกุ่มหักฯ)' }
+];
+
+const ATHLETICS_EVENTS = [
+  { id: 'run6m', title: 'วิ่งทางตรง 60 เมตร ชาย (อายุไม่เกิน 6 ปี)', statPlaceholder: 'เวลา (วินาที)' },
+  { id: 'run6f', title: 'วิ่งทางตรง 60 เมตร หญิง (อายุไม่เกิน 6 ปี)', statPlaceholder: 'เวลา (วินาที)' },
+  { id: 'run8m', title: 'วิ่งทางตรง 60 เมตร ชาย (อายุไม่เกิน 8 ปี)', statPlaceholder: 'เวลา (วินาที)' },
+  { id: 'run8f', title: 'วิ่งทางตรง 60 เมตร หญิง (อายุไม่เกิน 8 ปี)', statPlaceholder: 'เวลา (วินาที)' },
+  { id: 'throw6m', title: 'ขว้างลูกเทนนิส ชาย (อายุไม่เกิน 6 ปี)', statPlaceholder: 'ระยะ (เมตร)' },
+  { id: 'throw6f', title: 'ขว้างลูกเทนนิส หญิง (อายุไม่เกิน 6 ปี)', statPlaceholder: 'ระยะ (เมตร)' },
+  { id: 'jump6m', title: 'ยืนกระโดดไกล ชาย (อายุไม่เกิน 6 ปี)', statPlaceholder: 'ระยะ (เมตร)' },
+  { id: 'jump6f', title: 'ยืนกระโดดไกล หญิง (อายุไม่เกิน 6 ปี)', statPlaceholder: 'ระยะ (เมตร)' }
+];
+
+const TEAM_EVENTS = [
+  {
+    id: 'vb12', short: 'วอลเลย์บอล 12 ปี', title: 'วอลเลย์บอลหญิง รุ่นอายุไม่เกิน 12 ปี', places: 3, pools: SCHOOLS,
+    matches: [
+      { no: 1, round: 'รอบแรก (8 ทีม)', date: '24 ธ.ค.', time: '09.00 น.', a: 'โรงเรียนวัดคลองห้า', b: 'โรงเรียนอนุบาลหนองแคฯ' },
+      { no: 2, round: 'รอบแรก (8 ทีม)', date: '24 ธ.ค.', time: '09.45 น.', a: 'โรงเรียนบ้านคลองห้าฯ', b: 'โรงเรียนวัดหนองโรง' },
+      { no: 3, round: 'รอบแรก (8 ทีม)', date: '24 ธ.ค.', time: '10.30 น.', a: 'โรงเรียนวัดกุ่มหักฯ', b: 'โรงเรียนวัดราษฎร์บำรุง' },
+      { no: 4, round: 'รอบแรก (8 ทีม)', date: '24 ธ.ค.', time: '11.15 น.', a: 'โรงเรียนวัดลำบัว', b: 'โรงเรียนวัดหนองตะเฆ่' },
+      { no: 5, round: 'รอบรองชนะเลิศ', date: '24 ธ.ค.', time: '13.00 น.', fromA: 'W1', fromB: 'W2' },
+      { no: 6, round: 'รอบรองชนะเลิศ', date: '24 ธ.ค.', time: '13.45 น.', fromA: 'W3', fromB: 'W4' },
+      { no: 7, round: 'ชิงอันดับที่ 3', date: '24 ธ.ค.', time: '14.30 น.', fromA: 'L5', fromB: 'L6', isThird: true },
+      { no: 8, round: 'ชิงชนะเลิศ', date: '25 ธ.ค.', time: '13.00 น.', fromA: 'W5', fromB: 'W6', isFinal: true }
+    ]
+  },
+  {
+    id: 'vb15', short: 'วอลเลย์บอล 15 ปี', title: 'วอลเลย์บอลหญิง รุ่นอายุไม่เกิน 15 ปี', places: 2, pools: SCHOOLS_U15,
+    matches: [
+      { no: 1, round: 'ชิงชนะเลิศ', date: '25 ธ.ค.', time: '14.00 น.', a: 'โรงเรียนวัดหนองตะเฆ่', b: 'โรงเรียนวัดราษฎร์บำรุง', isFinal: true }
+    ]
+  },
+  {
+    id: 'fb12', short: 'ฟุตบอล 12 ปี', title: 'ฟุตบอลชาย 7 คน รุ่นอายุไม่เกิน 12 ปี', places: 3, pools: SCHOOLS,
+    matches: [
+      { no: 1, round: 'รอบแรก (8 ทีม)', date: '24 ธ.ค.', time: '09.00 น.', a: 'โรงเรียนบ้านคลองห้าฯ', b: 'โรงเรียนวัดลำบัว' },
+      { no: 2, round: 'รอบแรก (8 ทีม)', date: '24 ธ.ค.', time: '09.40 น.', a: 'โรงเรียนวัดหนองตะเฆ่', b: 'โรงเรียนวัดกุ่มหักฯ' },
+      { no: 3, round: 'รอบแรก (8 ทีม)', date: '24 ธ.ค.', time: '10.20 น.', a: 'โรงเรียนวัดคลองห้า', b: 'โรงเรียนวัดราษฎร์บำรุง' },
+      { no: 4, round: 'รอบแรก (8 ทีม)', date: '24 ธ.ค.', time: '11.00 น.', a: 'โรงเรียนวัดหนองโรง', b: 'โรงเรียนอนุบาลหนองแคฯ' },
+      { no: 5, round: 'รอบรองชนะเลิศ', date: '24 ธ.ค.', time: '13.00 น.', fromA: 'W1', fromB: 'W2' },
+      { no: 6, round: 'รอบรองชนะเลิศ', date: '24 ธ.ค.', time: '13.40 น.', fromA: 'W3', fromB: 'W4' },
+      { no: 7, round: 'ชิงอันดับที่ 3', date: '24 ธ.ค.', time: '14.30 น.', fromA: 'L5', fromB: 'L6', isThird: true },
+      { no: 8, round: 'ชิงชนะเลิศ', date: '25 ธ.ค.', time: '13.00 น.', fromA: 'W5', fromB: 'W6', isFinal: true }
+    ]
+  },
+  {
+    id: 'fb15', short: 'ฟุตบอล 15 ปี', title: 'ฟุตบอลชาย 7 คน รุ่นอายุไม่เกิน 15 ปี', places: 2, pools: SCHOOLS_U15,
+    matches: [
+      { no: 1, round: 'ชิงชนะเลิศ', date: '25 ธ.ค.', time: '14.00 น.', a: 'โรงเรียนวัดหนองตะเฆ่', b: 'โรงเรียนวัดราษฎร์บำรุง', isFinal: true }
+    ]
+  },
+  {
+    id: 'tug12', short: 'ชักเย่อ 12 ปี', title: 'กีฬาพื้นบ้าน (ชักเย่อ) ทีมผสม รุ่นอายุไม่เกิน 12 ปี', places: 3, pools: SCHOOLS,
+    matches: [
+      { no: 1, round: 'รอบแรก (8 ทีม)', date: '25 ธ.ค.', time: '11.00 น.', a: 'โรงเรียนอนุบาลหนองแคฯ', b: 'โรงเรียนวัดกุ่มหักฯ' },
+      { no: 2, round: 'รอบแรก (8 ทีม)', date: '25 ธ.ค.', time: '11.10 น.', a: 'โรงเรียนวัดราษฎร์บำรุง', b: 'โรงเรียนวัดคลองห้า' },
+      { no: 3, round: 'รอบแรก (8 ทีม)', date: '25 ธ.ค.', time: '11.20 น.', a: 'โรงเรียนวัดลำบัว', b: 'โรงเรียนวัดหนองตะเฆ่' },
+      { no: 4, round: 'รอบแรก (8 ทีม)', date: '25 ธ.ค.', time: '11.30 น.', a: 'โรงเรียนวัดหนองโรง', b: 'โรงเรียนบ้านคลองห้าฯ' },
+      { no: 5, round: 'รอบรองชนะเลิศ', date: '25 ธ.ค.', time: '11.40 น.', fromA: 'W1', fromB: 'W2' },
+      { no: 6, round: 'รอบรองชนะเลิศ', date: '25 ธ.ค.', time: '11.50 น.', fromA: 'W3', fromB: 'W4' },
+      { no: 7, round: 'ชิงอันดับที่ 3', date: '25 ธ.ค.', time: '12.30 น.', fromA: 'L5', fromB: 'L6', isThird: true },
+      { no: 8, round: 'ชิงชนะเลิศ', date: '25 ธ.ค.', time: '12.40 น.', fromA: 'W5', fromB: 'W6', isFinal: true }
+    ]
+  },
+  {
+    id: 'tug15', short: 'ชักเย่อ 15 ปี', title: 'กีฬาพื้นบ้าน (ชักเย่อ) ทีมผสม รุ่นอายุไม่เกิน 15 ปี', places: 2, pools: SCHOOLS_U15,
+    matches: [
+      { no: 1, round: 'ชิงชนะเลิศ', date: '25 ธ.ค.', time: '12.50 น.', a: 'โรงเรียนวัดหนองตะเฆ่', b: 'โรงเรียนวัดราษฎร์บำรุง', isFinal: true }
+    ]
+  }
+];
+
+let activeBracketId = 'vb12';
+
+const PLACE_LABELS = ['ชนะเลิศ', 'รองชนะเลิศ อันดับ 1', 'รองชนะเลิศ อันดับ 2'];
+
+function createDefaultState() {
+  const parade = SCHOOLS.map(() => Array(8).fill(''));
+  const cheer = SCHOOLS.map(() => Array(8).fill(''));
+  const athletics = {};
+  ATHLETICS_EVENTS.forEach(ev => {
+    athletics[ev.id] = [
+      { school: '', stat: '' },
+      { school: '', stat: '' },
+      { school: '', stat: '' }
+    ];
+  });
+  const team = {};
+  const brackets = {};
+  TEAM_EVENTS.forEach(ev => {
+    team[ev.id] = Array.from({ length: ev.places }, () => ({ school: '', note: '' }));
+    brackets[ev.id] = ev.matches.map(() => ({ scoreA: '', scoreB: '', winner: '', note: '' }));
+  });
+  return { parade, cheer, athletics, team, brackets };
+}
+
+let state = loadState();
+let linkedFileHandle = null;
+
+// IndexedDB backup store (survives Chrome file:// quirks better than localStorage alone)
+const IDB_NAME = 'SrisaowaphakSports2569DB';
+const IDB_STORE = 'stateStore';
+
+function openIDB() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return resolve(null);
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = () => {
+      if (!req.result.objectStoreNames.contains(IDB_STORE)) {
+        req.result.createObjectStore(IDB_STORE);
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => resolve(null);
+  });
+}
+
+async function saveToIDB(dataObj) {
+  try {
+    const db = await openIDB();
+    if (!db) return;
+    const tx = db.transaction(IDB_STORE, 'readwrite');
+    tx.objectStore(IDB_STORE).put(JSON.stringify(dataObj), STORAGE_KEY);
+  } catch (e) {}
+}
+
+async function loadFromIDB() {
+  try {
+    const db = await openIDB();
+    if (!db) return null;
+    return await new Promise(resolve => {
+      const tx = db.transaction(IDB_STORE, 'readonly');
+      const req = tx.objectStore(IDB_STORE).get(STORAGE_KEY);
+      req.onsuccess = () => resolve(req.result ? JSON.parse(req.result) : null);
+      req.onerror = () => resolve(null);
+    });
+  } catch (e) { return null; }
+}
+
+async function writeToLinkedFile() {
+  if (!linkedFileHandle) return false;
+  try {
+    const writable = await linkedFileHandle.createWritable();
+    await writable.write(JSON.stringify(state, null, 2));
+    await writable.close();
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+async function linkAutoSaveFile() {
+  if (!window.showSaveFilePicker) {
+    exportBackupJSON();
+    showToast('เบราว์เซอร์นี้ไม่รองรับการผูกไฟล์อัตโนมัติ — ดาวน์โหลดไฟล์สำรองให้แทนครับ');
+    return;
+  }
+  try {
+    linkedFileHandle = await window.showSaveFilePicker({
+      suggestedName: 'ข้อมูลคะแนน_กีฬาศรีเสาวภาค_2569.json',
+      types: [{ description: 'JSON Data File', accept: { 'application/json': ['.json'] } }]
+    });
+    const ok = await writeToLinkedFile();
+    if (ok) {
+      document.getElementById('linkFileText').textContent = 'เซฟลงไฟล์จริงแล้ว ✓';
+      showToast('ผูกไฟล์สำเร็จ! ทุกครั้งที่กรอกคะแนนจะบันทึกลงไฟล์ในเครื่องอัตโนมัติทันที');
+    }
+  } catch (e) {
+    if (e.name !== 'AbortError') showToast('ไม่สามารถผูกไฟล์ได้');
+  }
+}
+
+function mergeParsedState(parsed) {
+  const def = createDefaultState();
+  return {
+    parade: parsed.parade || def.parade,
+    cheer: parsed.cheer || def.cheer,
+    athletics: Object.assign(def.athletics, parsed.athletics || {}),
+    team: Object.assign(def.team, parsed.team || {}),
+    brackets: Object.assign(def.brackets, parsed.brackets || {})
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return createDefaultState();
+    return mergeParsedState(JSON.parse(raw));
+  } catch (e) {
+    return createDefaultState();
+  }
+}
+
+async function saveState() {
+  let savedLocal = false;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    savedLocal = true;
+  } catch (e) {
+    savedLocal = false;
+  }
+  saveToIDB(state);
+  const savedFile = await writeToLinkedFile();
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, '0');
+  const mm = String(now.getMinutes()).padStart(2, '0');
+  const ss = String(now.getSeconds()).padStart(2, '0');
+  if (savedFile) {
+    document.getElementById('saveStatus').innerHTML = `<span class="status-dot" aria-hidden="true"></span><span>เซฟลงไฟล์จริงแล้ว (${hh}:${mm}:${ss})</span>`;
+  } else if (savedLocal) {
+    document.getElementById('saveStatus').innerHTML = `<span class="status-dot" aria-hidden="true"></span><span>บันทึกอัตโนมัติ (${hh}:${mm}:${ss})</span>`;
+  } else {
+    document.getElementById('saveStatus').innerHTML = `<span class="status-dot" style="background:#F59E0B;" aria-hidden="true"></span><span>กรุณากด "ผูกไฟล์เซฟลงเครื่อง"</span>`;
+  }
+}
+
+let toastTimer;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+function applyFont(mode) {
+  document.documentElement.setAttribute('data-font', mode);
+  localStorage.setItem(FONT_KEY, mode);
+  const el = document.getElementById('fontText');
+  if (el) el.textContent = mode === 'sarabun' ? 'ฟอนต์: น่ารัก (มะลิ)' : 'ฟอนต์: สารบรรณ';
+}
+function toggleFont() {
+  const cur = document.documentElement.getAttribute('data-font') || 'cute';
+  applyFont(cur === 'sarabun' ? 'cute' : 'sarabun');
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem(THEME_KEY, theme);
+  document.getElementById('themeIcon').textContent = theme === 'dark' ? '☀️' : '🌙';
+  document.getElementById('themeText').textContent = theme === 'dark' ? 'โหมดสว่าง' : 'โหมดมืด';
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme') || 'light';
+  applyTheme(cur === 'dark' ? 'light' : 'dark');
+}
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', 'false'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.setAttribute('aria-selected', 'true');
+  if (id === 'dashboard' || id === 'announce') refreshSummaries();
+}
+
+function computeJudgeResults(matrix) {
+  const rows = SCHOOLS.map((school, sIdx) => {
+    const vals = matrix[sIdx]
+      .map(v => (v === '' || v === null || v === undefined) ? NaN : parseFloat(v))
+      .filter(v => !isNaN(v));
+    const count = vals.length;
+    const sum = count > 0 ? vals.reduce((a, b) => a + b, 0) : null;
+    const avg = count > 0 ? sum / count : null;
+    return { sIdx, school, count, sum, avg, rank: null };
+  });
+
+  const scored = rows.filter(r => r.avg !== null).sort((a, b) => b.avg - a.avg);
+  scored.forEach((r, idx) => {
+    if (idx > 0 && Math.abs(r.avg - scored[idx - 1].avg) < 0.0001) {
+      r.rank = scored[idx - 1].rank;
+    } else {
+      r.rank = idx + 1;
+    }
+  });
+  return { rows, ranked: scored };
+}
+
+function renderJudgeTable(type) {
+  const typeLabel = type === 'parade' ? 'ขบวนพาเหรด' : 'กองเชียร์';
+  const tbl = document.getElementById(type + 'Table');
+  const matrix = state[type];
+  let html = `
+    <thead>
+      <tr>
+        <th rowspan="2" style="width:48px;">ที่</th>
+        <th rowspan="2" style="min-width:185px;">โรงเรียน (ลำดับขบวน)</th>
+        <th colspan="8">คะแนนจากคณะกรรมการตัดสิน (ผอ. ทั้ง 8 ท่าน • เต็มคนละ 100 คะแนน)</th>
+        <th rowspan="2" style="width:78px;">รวม</th>
+        <th rowspan="2" style="width:66px;">จำนวน<br>ผอ.</th>
+        <th rowspan="2" style="width:90px;">เฉลี่ย</th>
+        <th rowspan="2" style="width:68px;">ลำดับ</th>
+      </tr>
+      <tr>
+        ${DIRECTORS.map(d => `<th class="sub-th">${d.short}</th>`).join('')}
+      </tr>
+    </thead>
+    <tbody>
+  `;
+  SCHOOLS.forEach((sc, sIdx) => {
+    html += `<tr>
+      <td class="num">${sIdx + 1}</td>
+      <td class="left">${sc}</td>
+      ${DIRECTORS.map((d, dIdx) => `
+        <td class="score-cell">
+          <input type="number" class="score-in" min="0" max="100" step="0.5"
+            id="${type}-in-${sIdx}-${dIdx}"
+            aria-label="คะแนน${typeLabel} ${sc} จาก ${d.label}"
+            value="${matrix[sIdx][dIdx]}"
+            onkeydown="handleScoreKey(event, '${type}', ${sIdx}, ${dIdx})"
+            oninput="updateJudgeScore('${type}', ${sIdx}, ${dIdx}, this.value)">
+        </td>
+      `).join('')}
+      <td class="num" id="${type}-sum-${sIdx}">-</td>
+      <td class="num" id="${type}-cnt-${sIdx}">-</td>
+      <td class="avg-cell num" id="${type}-avg-${sIdx}">-</td>
+      <td class="rank-cell num" id="${type}-rnk-${sIdx}">-</td>
+    </tr>`;
+  });
+  html += `</tbody>`;
+  tbl.innerHTML = html;
+  updateJudgeComputedCells(type);
+}
+
+function handleScoreKey(e, type, sIdx, dIdx) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    const nextRow = (sIdx + 1) < SCHOOLS.length ? sIdx + 1 : 0;
+    const nextCol = (sIdx + 1) < SCHOOLS.length ? dIdx : (dIdx + 1) % 8;
+    const nextEl = document.getElementById(`${type}-in-${nextRow}-${nextCol}`);
+    if (nextEl) { nextEl.focus(); nextEl.select(); }
+  }
+}
+
+function updateJudgeScore(type, sIdx, dIdx, val) {
+  if (val !== '') {
+    const n = parseFloat(val);
+    if (isNaN(n) || n < 0 || n > 100) {
+      showToast('กรุณากรอกคะแนนระหว่าง 0 ถึง 100');
+      return;
+    }
+  }
+  state[type][sIdx][dIdx] = val;
+  saveState();
+  updateJudgeComputedCells(type);
+  refreshSummaries();
+}
+
+function updateJudgeComputedCells(type) {
+  const { rows, ranked } = computeJudgeResults(state[type]);
+  rows.forEach(r => {
+    document.getElementById(`${type}-sum-${r.sIdx}`).textContent = r.sum !== null ? r.sum.toFixed(2) : '-';
+    document.getElementById(`${type}-cnt-${r.sIdx}`).textContent = r.count > 0 ? r.count : '-';
+    document.getElementById(`${type}-avg-${r.sIdx}`).textContent = r.avg !== null ? r.avg.toFixed(2) : '-';
+    document.getElementById(`${type}-rnk-${r.sIdx}`).textContent = r.rank !== null ? r.rank : '-';
+  });
+
+  const podium = document.getElementById(type + 'Podium');
+  const titles = ['รางวัลชนะเลิศ (อันดับที่ 1)', 'รองชนะเลิศ อันดับ 1 (อันดับที่ 2)', 'รองชนะเลิศ อันดับ 2 (อันดับที่ 3)'];
+  podium.innerHTML = [1, 2, 3].map((rk, i) => {
+    const winners = ranked.filter(x => x.rank === rk);
+    const nameTxt = winners.length > 0 ? winners.map(w => w.school).join(' / ') : 'ยังไม่มีคะแนน';
+    const scoreTxt = winners.length > 0 ? `เฉลี่ย ${winners[0].avg.toFixed(2)} คะแนน (จาก ${winners[0].count} กรรมการ)` : '—';
+    return `<div class="podium-card p${rk}">
+      <div class="p-rank">${titles[i]}</div>
+      <div class="p-school">${nameTxt}</div>
+      <div class="p-score num">${scoreTxt}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderAthletics() {
+  const grid = document.getElementById('athleticsGrid');
+  grid.innerHTML = ATHLETICS_EVENTS.map(ev => {
+    const entries = state.athletics[ev.id];
+    const isDone = entries.some(e => e.school);
+    return `<div class="ev-box">
+      <div class="ev-box-head">
+        <h3>${ev.title}</h3>
+        <span class="ev-tag ${isDone ? 'done' : ''}" id="tag-${ev.id}">${isDone ? 'บันทึกแล้ว' : 'รอผล'}</span>
+      </div>
+      <div class="ev-box-body">
+        ${[0, 1, 2].map(idx => `
+          <div class="place-row">
+            <div class="place-lbl r${idx + 1}">${PLACE_LABELS[idx]}</div>
+            <select aria-label="${ev.title} ${PLACE_LABELS[idx]} เลือกโรงเรียน" onchange="updateAthletics('${ev.id}', ${idx}, 'school', this.value)">
+              <option value="">-- เลือกโรงเรียน --</option>
+              ${SCHOOLS.map(s => `<option value="${s}" ${entries[idx].school === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+            <input type="text" aria-label="${ev.title} ${PLACE_LABELS[idx]} ${ev.statPlaceholder}" placeholder="${ev.statPlaceholder}" value="${escapeAttr(entries[idx].stat)}"
+              oninput="updateAthletics('${ev.id}', ${idx}, 'stat', this.value)">
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function updateAthletics(evId, idx, field, val) {
+  state.athletics[evId][idx][field] = val;
+  saveState();
+  const isDone = state.athletics[evId].some(e => e.school);
+  const tag = document.getElementById('tag-' + evId);
+  if (tag) {
+    tag.textContent = isDone ? 'บันทึกแล้ว' : 'รอผล';
+    tag.className = 'ev-tag ' + (isDone ? 'done' : '');
+  }
+  refreshSummaries();
+}
+
+function resolveBracket(evId) {
+  const ev = TEAM_EVENTS.find(e => e.id === evId);
+  const stored = state.brackets[evId] || ev.matches.map(() => ({ scoreA: '', scoreB: '', winner: '', note: '' }));
+  const resolved = [];
+
+  const getRef = ref => {
+    if (!ref) return '';
+    const kind = ref[0]; // W or L
+    const mNo = parseInt(ref.slice(1), 10);
+    const target = resolved.find(m => m.no === mNo);
+    if (!target || !target.winnerTeam) return '';
+    return kind === 'W' ? target.winnerTeam : target.loserTeam;
+  };
+
+  ev.matches.forEach((m, idx) => {
+    const st = stored[idx] || { scoreA: '', scoreB: '', winner: '', note: '' };
+    const teamA = m.a || getRef(m.fromA);
+    const teamB = m.b || getRef(m.fromB);
+    const placeholderA = m.fromA ? (m.fromA[0] === 'W' ? `รอผู้ชนะคู่ที่ ${m.fromA.slice(1)}` : `รอผู้แพ้คู่ที่ ${m.fromA.slice(1)}`) : '';
+    const placeholderB = m.fromB ? (m.fromB[0] === 'W' ? `รอผู้ชนะคู่ที่ ${m.fromB.slice(1)}` : `รอผู้แพ้คู่ที่ ${m.fromB.slice(1)}`) : '';
+
+    let winnerSide = st.winner;
+    if (winnerSide && (!teamA || !teamB)) winnerSide = '';
+    const winnerTeam = winnerSide === 'A' ? teamA : (winnerSide === 'B' ? teamB : '');
+    const loserTeam = winnerSide === 'A' ? teamB : (winnerSide === 'B' ? teamA : '');
+    const scoreText = (st.scoreA !== '' && st.scoreB !== '') ? `${st.scoreA} - ${st.scoreB}${st.note ? ' (' + st.note + ')' : ''}` : (st.note || '');
+
+    resolved.push({
+      ...m, idx, teamA, teamB, placeholderA, placeholderB,
+      scoreA: st.scoreA, scoreB: st.scoreB, winner: winnerSide, note: st.note || '',
+      winnerTeam, loserTeam, scoreText
+    });
+  });
+
+  const finalM = resolved.find(m => m.isFinal);
+  const thirdM = resolved.find(m => m.isThird);
+  const standings = [
+    { rank: 1, label: 'ชนะเลิศ', school: finalM ? finalM.winnerTeam : '', note: finalM ? finalM.scoreText : '' },
+    { rank: 2, label: 'รองชนะเลิศ อันดับ 1', school: finalM ? finalM.loserTeam : '', note: finalM ? finalM.scoreText : '' }
+  ];
+  if (thirdM) {
+    standings.push({ rank: 3, label: 'รองชนะเลิศ อันดับ 2', school: thirdM.winnerTeam, note: thirdM.scoreText });
+    standings.push({ rank: 4, label: 'อันดับที่ 4', school: thirdM.loserTeam, note: thirdM.scoreText });
+  }
+
+  const completedCount = resolved.filter(m => m.winnerTeam).length;
+  return { ev, resolved, standings, completedCount, totalMatches: resolved.length };
+}
+
+function syncBracketsToTeamState() {
+  TEAM_EVENTS.forEach(ev => {
+    const { standings } = resolveBracket(ev.id);
+    const hasBracketData = standings.some(s => s.school);
+    if (hasBracketData) {
+      state.team[ev.id] = standings.slice(0, ev.places).map(s => ({ school: s.school || '', note: s.note || '' }));
+    }
+  });
+}
+
+function selectBracketTab(evId) {
+  activeBracketId = evId;
+  renderTeamSports();
+}
+
+function updateMatchScore(evId, idx, side, val, shouldRerender = true) {
+  const st = state.brackets[evId][idx];
+  if (side === 'A') st.scoreA = val;
+  else if (side === 'B') st.scoreB = val;
+  else if (side === 'note') st.note = val;
+
+  // Auto-determine winner if both numeric scores entered and unequal
+  if (side === 'A' || side === 'B') {
+    const a = parseFloat(st.scoreA);
+    const b = parseFloat(st.scoreB);
+    if (!isNaN(a) && !isNaN(b)) {
+      if (a > b) st.winner = 'A';
+      else if (b > a) st.winner = 'B';
+    }
+  }
+  syncBracketsToTeamState();
+  saveState();
+  if (shouldRerender) renderTeamSports();
+  refreshSummaries();
+}
+
+function pickMatchWinner(evId, idx, side) {
+  const st = state.brackets[evId][idx];
+  st.winner = (st.winner === side) ? '' : side;
+  syncBracketsToTeamState();
+  saveState();
+  renderTeamSports();
+  refreshSummaries();
+}
+
+function renderTeamSports() {
+  syncBracketsToTeamState();
+  const subTabs = document.getElementById('teamSubTabs');
+  subTabs.innerHTML = TEAM_EVENTS.map(ev => {
+    const { completedCount, totalMatches } = resolveBracket(ev.id);
+    const isActive = ev.id === activeBracketId;
+    return `<button type="button" class="sub-tab-btn ${isActive ? 'active' : ''}" role="tab" aria-selected="${isActive}" onclick="selectBracketTab('${ev.id}')">
+      <span>${ev.short}</span>
+      <span class="tab-badge num">${completedCount}/${totalMatches} คู่</span>
+    </button>`;
+  }).join('');
+
+  const { ev, resolved, standings } = resolveBracket(activeBracketId);
+  const container = document.getElementById('teamBracketContainer');
+
+  let lastRound = '';
+  let matchesHtml = '<div class="bracket-stack">';
+  resolved.forEach(m => {
+    if (m.round !== lastRound) {
+      matchesHtml += `<div class="round-divider">${m.round}</div>`;
+      lastRound = m.round;
+    }
+    const cardCls = m.isFinal ? 'final-match' : (m.isThird ? 'third-match' : '');
+    const canPick = Boolean(m.teamA && m.teamB);
+    matchesHtml += `
+      <div class="match-card ${cardCls}">
+        <div class="match-meta">
+          <div class="match-num">คู่ที่ ${m.no} • ${m.round}</div>
+          <div class="match-time">${m.date} เวลา ${m.time}</div>
+        </div>
+        <div class="match-versus">
+          <button type="button" class="team-pick-btn ${m.winner === 'A' ? 'winner' : (m.winner === 'B' ? 'loser' : '')}"
+            ${canPick ? '' : 'disabled'}
+            aria-label="เลือก ${m.teamA || m.placeholderA} ชนะคู่ที่ ${m.no}"
+            onclick="pickMatchWinner('${ev.id}', ${m.idx}, 'A')">
+            ${m.winner === 'A' ? '✓ ' : ''}${m.teamA || m.placeholderA}
+          </button>
+          <input type="number" class="m-score" min="0" max="99" placeholder="-"
+            aria-label="สกอร์ ${m.teamA || 'ทีม A'} คู่ที่ ${m.no}"
+            value="${m.scoreA}"
+            oninput="updateMatchScore('${ev.id}', ${m.idx}, 'A', this.value, false)"
+            onchange="updateMatchScore('${ev.id}', ${m.idx}, 'A', this.value, true)">
+          <div class="vs-colon">:</div>
+          <input type="number" class="m-score" min="0" max="99" placeholder="-"
+            aria-label="สกอร์ ${m.teamB || 'ทีม B'} คู่ที่ ${m.no}"
+            value="${m.scoreB}"
+            oninput="updateMatchScore('${ev.id}', ${m.idx}, 'B', this.value, false)"
+            onchange="updateMatchScore('${ev.id}', ${m.idx}, 'B', this.value, true)">
+          <button type="button" class="team-pick-btn ${m.winner === 'B' ? 'winner' : (m.winner === 'A' ? 'loser' : '')}"
+            ${canPick ? '' : 'disabled'}
+            aria-label="เลือก ${m.teamB || m.placeholderB} ชนะคู่ที่ ${m.no}"
+            onclick="pickMatchWinner('${ev.id}', ${m.idx}, 'B')">
+            ${m.winner === 'B' ? '✓ ' : ''}${m.teamB || m.placeholderB}
+          </button>
+        </div>
+        <div>
+          <input type="text" placeholder="หมายเหตุ/จุดโทษ" aria-label="หมายเหตุคู่ที่ ${m.no}"
+            value="${escapeAttr(m.note)}"
+            oninput="updateMatchScore('${ev.id}', ${m.idx}, 'note', this.value, false)"
+            onchange="updateMatchScore('${ev.id}', ${m.idx}, 'note', this.value, true)">
+        </div>
+      </div>
+    `;
+  });
+  matchesHtml += '</div>';
+
+  const podiumHtml = `
+    <div class="podium-grid" style="margin-top:20px;">
+      ${standings.map(s => `
+        <div class="podium-card ${s.rank === 1 ? 'p1' : (s.rank === 2 ? 'p2' : (s.rank === 3 ? 'p3' : ''))}">
+          <div class="p-rank">${s.label}</div>
+          <div class="p-school">${s.school || 'รอผลการแข่งขัน'}</div>
+          <div class="p-score num">${s.school && s.note ? 'สกอร์: ' + s.note : '—'}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  container.innerHTML = matchesHtml + podiumHtml;
+}
+
+function buildAllRecords() {
+  const records = [];
+  let doneCount = 0;
+  let athDone = 0;
+  let teamDone = 0;
+
+  ATHLETICS_EVENTS.forEach(ev => {
+    const ents = state.athletics[ev.id];
+    if (ents.some(e => e.school)) { doneCount++; athDone++; }
+    ents.forEach((e, idx) => {
+      if (e.school) {
+        records.push({
+          event: ev.title,
+          rankIdx: idx + 1,
+          award: PLACE_LABELS[idx],
+          school: e.school,
+          stat: e.stat || '-'
+        });
+      }
+    });
+  });
+
+  TEAM_EVENTS.forEach(ev => {
+    const ents = state.team[ev.id];
+    if (ents.some(e => e.school)) { doneCount++; teamDone++; }
+    ents.forEach((e, idx) => {
+      if (e.school) {
+        records.push({
+          event: ev.title,
+          rankIdx: idx + 1,
+          award: PLACE_LABELS[idx],
+          school: e.school,
+          stat: e.note || '-'
+        });
+      }
+    });
+  });
+
+  const paradeRes = computeJudgeResults(state.parade);
+  if (paradeRes.ranked.length > 0) doneCount++;
+  paradeRes.ranked.filter(r => r.rank <= 3).forEach(r => {
+    records.push({
+      event: 'การประกวดขบวนพาเหรด',
+      rankIdx: r.rank,
+      award: PLACE_LABELS[r.rank - 1],
+      school: r.school,
+      stat: `${r.avg.toFixed(2)} คะแนน`
+    });
+  });
+
+  const cheerRes = computeJudgeResults(state.cheer);
+  if (cheerRes.ranked.length > 0) doneCount++;
+  cheerRes.ranked.filter(r => r.rank <= 3).forEach(r => {
+    records.push({
+      event: 'การประกวดกองเชียร์',
+      rankIdx: r.rank,
+      award: PLACE_LABELS[r.rank - 1],
+      school: r.school,
+      stat: `${r.avg.toFixed(2)} คะแนน`
+    });
+  });
+
+  const medals = SCHOOLS.map(s => ({ school: s, g: 0, s: 0, b: 0 }));
+  records.forEach(rec => {
+    const m = medals.find(x => x.school === rec.school);
+    if (!m) return;
+    if (rec.rankIdx === 1) m.g++;
+    else if (rec.rankIdx === 2) m.s++;
+    else if (rec.rankIdx === 3) m.b++;
+  });
+  medals.sort((a, b) => (b.g - a.g) || (b.s - a.s) || (b.b - a.b));
+
+  return { records, doneCount, athDone, teamDone, paradeRes, cheerRes, medals };
+}
+
+function refreshSummaries() {
+  const { records, doneCount, athDone, teamDone, paradeRes, cheerRes, medals } = buildAllRecords();
+
+  document.getElementById('kpiDone').textContent = `${doneCount} / 16 รายการ`;
+  document.getElementById('kpiBar').style.width = `${Math.round((doneCount / 16) * 100)}%`;
+  document.getElementById('kpiCerts').textContent = `${records.length} รายการ`;
+  document.getElementById('badge-ath').textContent = `${athDone}/8`;
+  document.getElementById('badge-team').textContent = `${teamDone}/6`;
+  document.getElementById('badge-cert').textContent = records.length;
+
+  const p1 = paradeRes.ranked.find(x => x.rank === 1);
+  document.getElementById('kpiParade').textContent = p1 ? `${p1.school} (${p1.avg.toFixed(2)})` : 'รอผลคะแนน';
+  const c1 = cheerRes.ranked.find(x => x.rank === 1);
+  document.getElementById('kpiCheer').textContent = c1 ? `${c1.school} (${c1.avg.toFixed(2)})` : 'รอผลคะแนน';
+
+  document.getElementById('medalBody').innerHTML = medals.map((m, i) => `
+    <tr>
+      <td class="num"><strong>${i + 1}</strong></td>
+      <td class="left">
+        <button type="button" class="school-link-btn" onclick="openSchoolModal('${m.school}')" aria-label="ดูรายละเอียดคะแนนของ ${m.school}">
+          <span>${m.school}</span>
+          <span class="school-link-hint">ดูรายละเอียด</span>
+        </button>
+      </td>
+      <td class="num" style="font-weight:800;font-size:17px;color:var(--accent);">${m.g}</td>
+      <td class="num" style="font-weight:800;font-size:17px;color:var(--text-muted);">${m.s}</td>
+      <td class="num" style="font-weight:800;font-size:17px;color:#C2410C;">${m.b}</td>
+      <td class="num" style="font-weight:800;font-size:17px;">${m.g + m.s + m.b}</td>
+    </tr>
+  `).join('');
+
+  // Announcer Grid
+  const annCards = [];
+  ATHLETICS_EVENTS.forEach(ev => {
+    const ents = state.athletics[ev.id];
+    const lines = ents.map((e, i) => e.school
+      ? `<div class="ann-line"><strong>${PLACE_LABELS[i]}:</strong> ${e.school}${e.stat ? ` (${e.stat})` : ''}</div>`
+      : '').filter(Boolean);
+    annCards.push(`<div class="ann-card"><h4>${ev.title}</h4>${lines.length ? lines.join('') : '<div class="ann-empty">ยังไม่ได้บันทึกผล</div>'}</div>`);
+  });
+  TEAM_EVENTS.forEach(ev => {
+    const ents = state.team[ev.id];
+    const lines = ents.map((e, i) => e.school
+      ? `<div class="ann-line"><strong>${PLACE_LABELS[i]}:</strong> ${e.school}${e.note ? ` (${e.note})` : ''}</div>`
+      : '').filter(Boolean);
+    annCards.push(`<div class="ann-card"><h4>${ev.title}</h4>${lines.length ? lines.join('') : '<div class="ann-empty">ยังไม่ได้บันทึกผล</div>'}</div>`);
+  });
+  [['การประกวดขบวนพาเหรด', paradeRes], ['การประกวดกองเชียร์', cheerRes]].forEach(([title, res]) => {
+    const lines = [1, 2, 3].map(rk => {
+      const ws = res.ranked.filter(x => x.rank === rk);
+      return ws.length ? `<div class="ann-line"><strong>${PLACE_LABELS[rk - 1]}:</strong> ${ws.map(w => w.school).join(' / ')} (${ws[0].avg.toFixed(2)} คะแนน)</div>` : '';
+    }).filter(Boolean);
+    annCards.push(`<div class="ann-card"><h4>${title}</h4>${lines.length ? lines.join('') : '<div class="ann-empty">ยังไม่ได้บันทึกคะแนน</div>'}</div>`);
+  });
+  document.getElementById('announcerGrid').innerHTML = annCards.join('');
+
+  // Filtered Certificate Table
+  const filterSchool = document.getElementById('certSchoolFilter').value;
+  const q = (document.getElementById('certSearchInput').value || '').trim().toLowerCase();
+  const filtered = records.filter(r => {
+    if (filterSchool && r.school !== filterSchool) return false;
+    if (q && !(r.event.toLowerCase().includes(q) || r.school.toLowerCase().includes(q))) return false;
+    return true;
+  });
+
+  const certBody = document.getElementById('certTableBody');
+  if (filtered.length === 0) {
+    certBody.innerHTML = `<tr><td colspan="5" style="padding:24px;color:var(--text-subtle);">ยังไม่มีข้อมูลรางวัลที่ตรงเงื่อนไข</td></tr>`;
+  } else {
+    certBody.innerHTML = filtered.map((r, i) => `
+      <tr>
+        <td class="num">${i + 1}</td>
+        <td class="left" style="font-weight:600;">${r.event}</td>
+        <td><strong>${r.award}</strong></td>
+        <td class="left">${r.school}</td>
+        <td class="num">${r.stat}</td>
+      </tr>
+    `).join('');
+  }
+}
+
+/* ==================== PRINT-3X REPORT SHEET BUILDER (ANONYMIZED JUDGES) ==================== */
+function buildPrintSheetConfig(kind, param) {
+  const { records, paradeRes, cheerRes, medals } = buildAllRecords();
+  const sub = 'การแข่งขันกีฬานักเรียนกลุ่มโรงเรียนศรีเสาวภาค ประจำปีการศึกษา 2569 • 24–25 ธันวาคม 2569 ณ สนามกีฬาโรงเรียนวัดลำบัว';
+  const sigBlock = `
+    <div class="p3x-sig">
+      <div class="p3x-sig-col">ลงชื่อ .......................................................... ผู้รวบรวมคะแนน<br>( .......................................................... )</div>
+      <div class="p3x-sig-col">ลงชื่อ .......................................................... ประธานคณะกรรมการตัดสิน<br>( นายอำนาจ สุคตะ )</div>
+    </div>
+  `;
+
+  if (kind === 'parade' || kind === 'cheer') {
+    const isCheer = kind === 'cheer';
+    const res = isCheer ? cheerRes : paradeRes;
+    const matrix = isCheer ? state.cheer : state.parade;
+    const title = isCheer ? 'สรุปผลการตัดสินการประกวดกองเชียร์ (คะแนนเต็ม 100 คะแนน)' : 'สรุปผลการตัดสินการประกวดขบวนพาเหรด (คะแนนเต็ม 100 คะแนน)';
+    const cls = isCheer ? 'purple' : '';
+    const podiumTitles = ['รางวัลชนะเลิศ (อันดับที่ 1)', 'รองชนะเลิศ อันดับ 1 (อันดับที่ 2)', 'รองชนะเลิศ อันดับ 2 (อันดับที่ 3)'];
+
+    const html = `
+      <div class="p3x-sheet">
+        <div class="p3x-header ${cls}">
+          <h1>${title}</h1>
+          <p>${sub}</p>
+        </div>
+        <table class="p3x-table ${cls}">
+          <thead>
+            <tr>
+              <th rowspan="2" style="width:36px;">ที่</th>
+              <th rowspan="2" style="width:170px;">โรงเรียน</th>
+              <th colspan="8">คะแนนจากคณะกรรมการตัดสิน (เต็มคนละ 100 คะแนน)</th>
+              <th rowspan="2" style="width:62px;">รวม</th>
+              <th rowspan="2" style="width:52px;">จำนวน<br>กรรมการ</th>
+              <th rowspan="2" style="width:68px;">เฉลี่ย</th>
+              <th rowspan="2" style="width:52px;">ลำดับ</th>
+            </tr>
+            <tr>
+              ${DIRECTORS.map(d => `<th class="sub">${d.anon}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            ${SCHOOLS.map((sc, sIdx) => {
+              const r = res.rows[sIdx];
+              return `<tr>
+                <td>${sIdx + 1}</td>
+                <td class="left">${sc}</td>
+                ${DIRECTORS.map((_, dIdx) => {
+                  const v = matrix[sIdx][dIdx];
+                  return `<td>${(v !== '' && v !== null && v !== undefined) ? parseFloat(v).toFixed(1).replace(/\.0$/, '') : '-'}</td>`;
+                }).join('')}
+                <td>${r.sum !== null ? r.sum.toFixed(2) : '-'}</td>
+                <td>${r.count > 0 ? r.count : '-'}</td>
+                <td class="avg">${r.avg !== null ? r.avg.toFixed(2) : '-'}</td>
+                <td class="rnk">${r.rank !== null ? r.rank : '-'}</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+        <div class="p3x-podium">
+          ${[1, 2, 3].map((rk, i) => {
+            const ws = res.ranked.filter(x => x.rank === rk);
+            return `<div class="p3x-pbox ${rk === 1 ? 'p1' : ''}">
+              <div class="lbl">${podiumTitles[i]}</div>
+              <div class="val">${ws.length ? ws.map(w => w.school).join(' / ') : 'ยังไม่มีคะแนน'}</div>
+              <div class="sc">${ws.length ? `เฉลี่ย ${ws[0].avg.toFixed(2)} คะแนน (จาก ${ws[0].count} กรรมการ)` : '—'}</div>
+            </div>`;
+          }).join('')}
+        </div>
+        ${sigBlock}
+      </div>
+    `;
+    return { html, orientation: 'landscape', filename: isCheer ? 'สรุปคะแนนกองเชียร์_ศรีเสาวภาค2569' : 'สรุปคะแนนขบวนพาเหรด_ศรีเสาวภาค2569' };
+  }
+
+  if (kind === 'medals') {
+    const html = `
+      <div class="p3x-sheet">
+        <div class="p3x-header">
+          <h1>ตารางสรุปเหรียญรางวัลรวมทั้ง 8 โรงเรียน (ครบ 16 รายการ)</h1>
+          <p>${sub}</p>
+        </div>
+        <table class="p3x-table">
+          <thead>
+            <tr>
+              <th style="width:64px;">อันดับ</th>
+              <th>โรงเรียน</th>
+              <th style="width:120px; background:#B45309;">ชนะเลิศ (ทอง)</th>
+              <th style="width:130px; background:#475569;">รองฯ อันดับ 1 (เงิน)</th>
+              <th style="width:140px; background:#9A3412;">รองฯ อันดับ 2 (ทองแดง)</th>
+              <th style="width:100px;">รวมรางวัล</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${medals.map((m, i) => `
+              <tr>
+                <td><strong>${i + 1}</strong></td>
+                <td class="left">${m.school}</td>
+                <td class="avg">${m.g}</td>
+                <td><strong>${m.s}</strong></td>
+                <td><strong>${m.b}</strong></td>
+                <td class="rnk">${m.g + m.s + m.b}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+        ${sigBlock}
+      </div>
+    `;
+    return { html, orientation: 'portrait', filename: 'สรุปเหรียญรางวัลรวม_ศรีเสาวภาค2569' };
+  }
+
+  if (kind === 'bracket') {
+    const { ev, resolved, standings } = resolveBracket(param || activeBracketId);
+    const html = `
+      <div class="p3x-sheet">
+        <div class="p3x-header">
+          <h1>สรุปผลการแข่งขัน${ev.title} (รายคู่ทั้งหมด)</h1>
+          <p>${sub}</p>
+        </div>
+        <table class="p3x-table">
+          <thead>
+            <tr>
+              <th style="width:48px;">คู่</th>
+              <th style="width:110px;">วัน / เวลา</th>
+              <th style="width:110px;">รอบ</th>
+              <th>คู่แข่งขัน</th>
+              <th style="width:82px;">สกอร์</th>
+              <th style="width:160px;">ทีมที่ชนะ</th>
+              <th style="width:95px;">หมายเหตุ</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${resolved.map(m => `
+              <tr>
+                <td><strong>${m.no}</strong></td>
+                <td>${m.date} ${m.time}</td>
+                <td>${m.round}</td>
+                <td class="left">${m.teamA || m.placeholderA} <span style="color:#64748B;font-weight:400;">VS</span> ${m.teamB || m.placeholderB}</td>
+                <td><strong>${(m.scoreA !== '' && m.scoreB !== '') ? `${m.scoreA} : ${m.scoreB}` : '-'}</strong></td>
+                <td class="avg">${m.winnerTeam || '-'}</td>
+                <td>${m.note || '-'}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+        <div class="p3x-podium">
+          ${standings.slice(0, 3).map(s => `
+            <div class="p3x-pbox ${s.rank === 1 ? 'p1' : ''}">
+              <div class="lbl">${s.label}</div>
+              <div class="val">${s.school || 'รอผลการแข่งขัน'}</div>
+              <div class="sc">${s.school && s.note ? 'สกอร์: ' + s.note : '—'}</div>
+            </div>
+          `).join('')}
+        </div>
+        ${sigBlock}
+      </div>
+    `;
+    return { html, orientation: 'landscape', filename: `ผลรายคู่_${ev.short}_ศรีเสาวภาค2569` };
+  }
+
+  if (kind === 'athletics' || kind === 'team') {
+    const isAth = kind === 'athletics';
+    const list = isAth ? ATHLETICS_EVENTS : TEAM_EVENTS;
+    const title = isAth ? 'สรุปผลการแข่งขันกรีฑา ประเภทลู่และลาน (8 รายการ)' : 'สรุปผลการแข่งขันกีฬาทีมและกีฬาพื้นบ้าน (6 รายการ)';
+    const html = `
+      <div class="p3x-sheet">
+        <div class="p3x-header">
+          <h1>${title}</h1>
+          <p>${sub}</p>
+        </div>
+        <div class="p3x-ann-grid">
+          ${list.map(ev => {
+            const ents = isAth ? state.athletics[ev.id] : state.team[ev.id];
+            const lines = ents.map((e, i) => {
+              const extra = isAth ? e.stat : e.note;
+              return e.school ? `<div><strong>${PLACE_LABELS[i]}:</strong> ${e.school}${extra ? ` (${extra})` : ''}</div>` : '';
+            }).filter(Boolean);
+            return `<div class="p3x-ann-box"><h4>${ev.title}</h4>${lines.length ? lines.join('') : '<div style="color:#64748B;">ยังไม่ได้บันทึกผล</div>'}</div>`;
+          }).join('')}
+        </div>
+        ${sigBlock}
+      </div>
+    `;
+    return { html, orientation: 'portrait', filename: isAth ? 'สรุปผลกรีฑา_ศรีเสาวภาค2569' : 'สรุปผลกีฬาทีม_ศรีเสาวภาค2569' };
+  }
+
+  if (kind === 'announce') {
+    const boxes = [];
+    ATHLETICS_EVENTS.forEach(ev => {
+      const ents = state.athletics[ev.id];
+      const lines = ents.map((e, i) => e.school ? `<div><strong>${PLACE_LABELS[i]}:</strong> ${e.school}${e.stat ? ` (${e.stat})` : ''}</div>` : '').filter(Boolean);
+      boxes.push(`<div class="p3x-ann-box"><h4>${ev.title}</h4>${lines.length ? lines.join('') : '<div style="color:#64748B;">ยังไม่ได้บันทึกผล</div>'}</div>`);
+    });
+    TEAM_EVENTS.forEach(ev => {
+      const ents = state.team[ev.id];
+      const lines = ents.map((e, i) => e.school ? `<div><strong>${PLACE_LABELS[i]}:</strong> ${e.school}${e.note ? ` (${e.note})` : ''}</div>` : '').filter(Boolean);
+      boxes.push(`<div class="p3x-ann-box"><h4>${ev.title}</h4>${lines.length ? lines.join('') : '<div style="color:#64748B;">ยังไม่ได้บันทึกผล</div>'}</div>`);
+    });
+    [['การประกวดขบวนพาเหรด', paradeRes], ['การประกวดกองเชียร์', cheerRes]].forEach(([t, res]) => {
+      const lines = [1, 2, 3].map(rk => {
+        const ws = res.ranked.filter(x => x.rank === rk);
+        return ws.length ? `<div><strong>${PLACE_LABELS[rk - 1]}:</strong> ${ws.map(w => w.school).join(' / ')} (${ws[0].avg.toFixed(2)} คะแนน)</div>` : '';
+      }).filter(Boolean);
+      boxes.push(`<div class="p3x-ann-box"><h4>${t}</h4>${lines.length ? lines.join('') : '<div style="color:#64748B;">ยังไม่ได้บันทึกคะแนน</div>'}</div>`);
+    });
+
+    const html = `
+      <div class="p3x-sheet">
+        <div class="p3x-header">
+          <h1>สรุปผลการแข่งขันทุกประเภท (ครบ 16 รายการ — สำหรับประกาศผล)</h1>
+          <p>${sub}</p>
+        </div>
+        <div class="p3x-ann-grid">${boxes.join('')}</div>
+      </div>
+    `;
+    return { html, orientation: 'portrait', filename: 'ประกาศผลการแข่งขันทั้งหมด_ศรีเสาวภาค2569' };
+  }
+
+  if (kind === 'school') {
+    const schoolName = param;
+    const sIdx = SCHOOLS.indexOf(schoolName);
+    const schoolRecs = records.filter(r => r.school === schoolName);
+    const pRow = paradeRes.rows[sIdx];
+    const cRow = cheerRes.rows[sIdx];
+    const makeJudgeTbl = (lbl, rowArr, rObj, cls) => `
+      <div style="font-weight:700;margin:8px 0 4px;font-size:14px;">${lbl} — ${rObj.avg !== null ? `เฉลี่ย ${rObj.avg.toFixed(2)} คะแนน (ลำดับที่ ${rObj.rank})` : 'ยังไม่มีคะแนน'}</div>
+      <table class="p3x-table ${cls}">
+        <thead><tr>${DIRECTORS.map(d => `<th class="sub">${d.anon}</th>`).join('')}</tr></thead>
+        <tbody><tr>${DIRECTORS.map((_, i) => `<td>${(rowArr[i] !== '' && rowArr[i] != null) ? parseFloat(rowArr[i]).toFixed(1).replace(/\.0$/, '') : '-'}</td>`).join('')}</tr></tbody>
+      </table>
+    `;
+    const html = `
+      <div class="p3x-sheet">
+        <div class="p3x-header">
+          <h1>สรุปคะแนนและรางวัล — ${schoolName}</h1>
+          <p>${sub}</p>
+        </div>
+        ${makeJudgeTbl('คะแนนการประกวดขบวนพาเหรด', state.parade[sIdx], pRow, '')}
+        ${makeJudgeTbl('คะแนนการประกวดกองเชียร์', state.cheer[sIdx], cRow, 'purple')}
+        <div style="font-weight:700;margin:10px 0 4px;font-size:14px;">รายการรางวัลที่ได้รับทั้งหมด (${schoolRecs.length} รายการ)</div>
+        <table class="p3x-table">
+          <thead><tr><th style="width:45px;">ที่</th><th>รายการแข่งขัน / กิจกรรม</th><th style="width:155px;">ระดับรางวัล</th><th style="width:130px;">คะแนน / สถิติ</th></tr></thead>
+          <tbody>
+            ${schoolRecs.length ? schoolRecs.map((r, i) => `<tr><td>${i + 1}</td><td class="left">${r.event}</td><td><strong>${r.award}</strong></td><td>${r.stat}</td></tr>`).join('') : '<tr><td colspan="4">ยังไม่มีรายการรางวัล</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    `;
+    return { html, orientation: 'portrait', filename: `สรุปรางวัล_${schoolName}_2569` };
+  }
+}
+
+/* ==================== PRINT-3X STAGE 2: DYNAMIC @PAGE + DIRECT-BODY PRINT ==================== */
+function printReportA4(kind, param) {
+  const cfg = buildPrintSheetConfig(kind, param);
+  const root = document.getElementById('print3x-root');
+  root.innerHTML = cfg.html;
+
+  const oldStyle = document.getElementById('print3x-dynamic-style');
+  if (oldStyle) oldStyle.remove();
+  const styleEl = document.createElement('style');
+  styleEl.id = 'print3x-dynamic-style';
+  styleEl.textContent = cfg.orientation === 'landscape'
+    ? '@page { size: A4 landscape; margin: 10mm 8mm 10mm 8mm; }'
+    : '@page { size: A4 portrait; margin: 14mm 12mm 14mm 12mm; }';
+  document.head.appendChild(styleEl);
+
+  document.body.classList.add('printing-print3x');
+  let cleaned = false;
+  const cleanup = () => {
+    if (cleaned) return;
+    cleaned = true;
+    document.body.classList.remove('printing-print3x');
+    const st = document.getElementById('print3x-dynamic-style');
+    if (st) st.remove();
+    root.innerHTML = '';
+  };
+  window.addEventListener('afterprint', cleanup, { once: true });
+  setTimeout(cleanup, 3500);
+  setTimeout(() => window.print(), 80);
+}
+
+/* ==================== PRINT-3X STAGE 3: OFF-SCREEN HD PNG EXPORT ==================== */
+async function exportReportPNG(kind, param) {
+  const cfg = buildPrintSheetConfig(kind, param);
+  const safeName = cfg.filename.replace(/[^\u0E00-\u0E7Fa-zA-Z0-9._-]/g, '_') + '.png';
+
+  if (typeof window.html2canvas !== 'function') {
+    showToast('โหมดออฟไลน์: กรุณากด "พิมพ์ / PDF (A4)" หรือเชื่อมต่อเน็ตเพื่อส่งออก PNG');
+    printReportA4(kind, param);
+    return;
+  }
+
+  showToast('กำลังสร้างรูปภาพความละเอียดสูง...');
+  const baseW = cfg.orientation === 'landscape' ? 1122 : 794;
+  const sandbox = document.createElement('div');
+  sandbox.style.cssText = `position:fixed;left:-10000px;top:0;width:${baseW}px;background:#ffffff;transform:none;z-index:-1;`;
+  sandbox.innerHTML = cfg.html;
+  document.body.appendChild(sandbox);
+
+  try {
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const target = sandbox.firstElementChild;
+    const canvas = await window.html2canvas(target, {
+      scale: 2.5,
+      useCORS: true,
+      allowTaint: false,
+      backgroundColor: '#ffffff',
+      width: baseW,
+      windowWidth: baseW,
+      scrollX: 0,
+      scrollY: 0,
+      logging: false
+    });
+    canvas.toBlob(blob => {
+      if (!blob) { showToast('ไม่สามารถสร้างรูปภาพได้'); return; }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = safeName;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 15000);
+      showToast('บันทึกรูปภาพ (.PNG) เรียบร้อยแล้ว');
+    }, 'image/png');
+  } catch (err) {
+    showToast('เกิดข้อผิดพลาดในการสร้างรูปภาพ กำลังเปิดโหมดพิมพ์แทน');
+    printReportA4(kind, param);
+  } finally {
+    sandbox.remove();
+  }
+}
+
+/* ==================== SCHOOL DETAIL MODAL ==================== */
+function openSchoolModal(schoolName) {
+  const sIdx = SCHOOLS.indexOf(schoolName);
+  if (sIdx === -1) return;
+  const { records, paradeRes, cheerRes } = buildAllRecords();
+  const schoolRecs = records.filter(r => r.school === schoolName);
+  const g = schoolRecs.filter(r => r.rankIdx === 1).length;
+  const s = schoolRecs.filter(r => r.rankIdx === 2).length;
+  const b = schoolRecs.filter(r => r.rankIdx === 3).length;
+
+  const pRow = paradeRes.rows[sIdx];
+  const cRow = cheerRes.rows[sIdx];
+
+  document.getElementById('schoolModalTitle').textContent = `รายละเอียดคะแนนและรางวัล — ${schoolName} (ลำดับขบวนที่ ${sIdx + 1})`;
+  document.getElementById('schoolPngBtn').onclick = () => exportReportPNG('school', schoolName);
+  document.getElementById('schoolPrintBtn').onclick = () => { closeSchoolModal(); printReportA4('school', schoolName); };
+  document.getElementById('schoolExportBtn').onclick = () => exportSchoolCSV(schoolName);
+
+  const renderJudgeStrip = (label, matrixRow, resRow) => {
+    const avgTxt = resRow.avg !== null ? `${resRow.avg.toFixed(2)} คะแนน (เฉลี่ยจาก ${resRow.count} กรรมการ • ลำดับที่ ${resRow.rank})` : 'ยังไม่มีคะแนน';
+    return `
+      <div>
+        <div class="modal-sec-title">${label} — <span class="num" style="color:var(--accent);">${avgTxt}</span></div>
+        <div class="judge-mini-grid">
+          ${DIRECTORS.map((d, idx) => {
+            const v = matrixRow[idx];
+            const disp = (v !== '' && v !== null && v !== undefined) ? parseFloat(v).toFixed(1).replace(/\.0$/, '') : '-';
+            return `<div class="jm-cell"><div class="jm-name">${d.anon}</div><div class="jm-score num">${disp}</div></div>`;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  };
+
+  const awardsHtml = schoolRecs.length === 0
+    ? `<div style="padding:16px;text-align:center;color:var(--text-subtle);background:var(--surface-2);border-radius:10px;">ยังไม่มีรายการรางวัลที่บันทึกสำหรับโรงเรียนนี้</div>`
+    : `<div class="table-wrap"><table>
+        <thead>
+          <tr>
+            <th style="width:52px;">ที่</th>
+            <th>รายการแข่งขัน / กิจกรรม</th>
+            <th style="width:165px;">ระดับรางวัล</th>
+            <th style="width:130px;">คะแนน / สถิติ</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${schoolRecs.map((r, i) => `
+            <tr>
+              <td class="num">${i + 1}</td>
+              <td class="left" style="font-weight:600;">${r.event}</td>
+              <td><strong>${r.award}</strong></td>
+              <td class="num">${r.stat}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table></div>`;
+
+  document.getElementById('schoolModalBody').innerHTML = `
+    <div class="modal-stats">
+      <div class="m-stat"><div class="ms-lbl">ชนะเลิศ (ทอง)</div><div class="ms-val num" style="color:var(--accent);">${g}</div></div>
+      <div class="m-stat"><div class="ms-lbl">รองฯ อันดับ 1 (เงิน)</div><div class="ms-val num" style="color:var(--text-muted);">${s}</div></div>
+      <div class="m-stat"><div class="ms-lbl">รองฯ อันดับ 2 (ทองแดง)</div><div class="ms-val num" style="color:#C2410C;">${b}</div></div>
+      <div class="m-stat"><div class="ms-lbl">รวมรางวัลทั้งหมด</div><div class="ms-val num">${g + s + b}</div></div>
+    </div>
+    ${renderJudgeStrip('คะแนนการประกวดขบวนพาเหรด', state.parade[sIdx], pRow)}
+    ${renderJudgeStrip('คะแนนการประกวดกองเชียร์', state.cheer[sIdx], cRow)}
+    <div>
+      <div class="modal-sec-title">รายการรางวัลทั้งหมดที่ได้รับ (${schoolRecs.length} รายการ)</div>
+      ${awardsHtml}
+    </div>
+  `;
+
+  document.getElementById('schoolModal').classList.add('open');
+}
+
+function closeSchoolModal() {
+  document.getElementById('schoolModal').classList.remove('open');
+}
+
+function exportCertCSV() {
+  const { records } = buildAllRecords();
+  if (records.length === 0) {
+    showToast('ยังไม่มีข้อมูลรางวัลสำหรับส่งออก');
+    return;
+  }
+  const header = ['ลำดับ', 'รายการแข่งขัน', 'ระดับรางวัล', 'โรงเรียน', 'คะแนน/สถิติ'];
+  const rows = records.map((r, i) => [i + 1, r.event, r.award, r.school, r.stat]);
+  const csvContent = '\uFEFF' + [header, ...rows]
+    .map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))
+    .join('\r\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'สรุปผลและข้อมูลเกียรติบัตร_กีฬาศรีเสาวภาค_2569.csv';
+  a.click();
+  showToast('ดาวน์โหลดไฟล์ CSV ทำเกียรติบัตรเรียบร้อย');
+}
+
+function exportSchoolCSV(schoolName) {
+  const { records } = buildAllRecords();
+  const schoolRecs = records.filter(r => r.school === schoolName);
+  if (schoolRecs.length === 0) {
+    showToast(`ยังไม่มีข้อมูลรางวัลของ ${schoolName}`);
+    return;
+  }
+  const header = ['ลำดับ', 'รายการแข่งขัน', 'ระดับรางวัล', 'โรงเรียน', 'คะแนน/สถิติ'];
+  const rows = schoolRecs.map((r, i) => [i + 1, r.event, r.award, r.school, r.stat]);
+  const csvContent = '\uFEFF' + [header, ...rows]
+    .map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))
+    .join('\r\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `สรุปรางวัล_${schoolName}_2569.csv`;
+  a.click();
+  showToast(`ส่งออก CSV ของ ${schoolName} เรียบร้อย`);
+}
+
+function exportBackupJSON() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'สำรองข้อมูล_กีฬาศรีเสาวภาค_2569.json';
+  a.click();
+  showToast('สำรองข้อมูลเรียบร้อยแล้ว');
+}
+
+function importBackupJSON(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+      state = loadState();
+      initAll();
+      showToast('นำเข้าข้อมูลเรียบร้อยแล้ว');
+    } catch (err) {
+      showToast('ไฟล์ไม่ถูกต้อง กรุณาเลือกไฟล์ .json ที่สำรองจากระบบนี้');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
+function resetAllData() {
+  if (!confirm('ยืนยันล้างข้อมูลคะแนนทั้งหมดหรือไม่? (แนะนำให้กดสำรองข้อมูลก่อน)')) return;
+  state = createDefaultState();
+  saveState();
+  initAll();
+  showToast('ล้างข้อมูลทั้งหมดเรียบร้อย');
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeSchoolModal();
+});
+
+function escapeAttr(str) {
+  return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+}
+
+async function initAll() {
+  // Recover from IndexedDB if localStorage was empty (Chrome file:// safeguard)
+  if (!localStorage.getItem(STORAGE_KEY)) {
+    const idbData = await loadFromIDB();
+    if (idbData) {
+      state = mergeParsedState(idbData);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+  }
+  const sel = document.getElementById('certSchoolFilter');
+  if (sel.options.length <= 1) {
+    SCHOOLS.forEach(s => {
+      const opt = document.createElement('option');
+      opt.value = s;
+      opt.textContent = s;
+      sel.appendChild(opt);
+    });
+  }
+  const savedTheme = localStorage.getItem(THEME_KEY) || 'light';
+  applyTheme(savedTheme);
+  const savedFont = localStorage.getItem(FONT_KEY) || 'cute';
+  applyFont(savedFont);
+  renderJudgeTable('parade');
+  renderJudgeTable('cheer');
+  renderAthletics();
+  renderTeamSports();
+  refreshSummaries();
+}
+
+initAll();
+</script>
+</body>
+</html>
