@@ -9,6 +9,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" crossorigin="anonymous"></script>
 <style>
+  @font-face {
+    font-family: 'TH SarabunPSK';
+    src: url('./fonts/THSarabun.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'TH SarabunPSK';
+    src: url('./fonts/THSarabun-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: block;
+  }
   :root {
     --font-display: 'Mali', 'Leelawadee UI', 'Tahoma', sans-serif;
     --font-body: 'Mali', 'Leelawadee UI', 'Tahoma', sans-serif;
@@ -811,36 +825,39 @@
   }
   .toast.show { opacity: 1; transform: translateY(0); }
 
-  /* ==================== PRINT-3X ISOLATION & SHEET STYLES ==================== */
+  /* ==================== PRINT-3X + THAI-SARABAN-WEBPRINT ISOLATION ==================== */
   #print3x-root { display: none; }
 
   .p3x-sheet, .p3x-sheet * {
-    font-family: 'TH SarabunPSK', 'TH Sarabun New', 'Sarabun', 'Tahoma', sans-serif !important;
-    font-synthesis: none;
+    font-family: 'TH SarabunPSK', sans-serif !important;
+    font-synthesis: none !important;
+    -webkit-font-smoothing: antialiased;
   }
   .p3x-sheet {
     color: #000000;
     background: #FFFFFF;
-    line-height: 1.42;
-    padding: 20px 24px;
+    font-weight: 400;
+    line-height: 1.44;
+    padding: 24px 28px;
     font-size: 16pt;
+    overflow: visible;
   }
   .p3x-header {
     text-align: center;
-    padding-bottom: 10px;
+    padding: 2px 0 10px;
     margin-bottom: 14px;
-    border-bottom: 2.5px solid #0E2A4D;
+    border-bottom: 2px solid #0E2A4D;
+    overflow: visible;
   }
   .p3x-header.purple { border-bottom-color: #4C1D95; }
   .p3x-header h1 {
     font-size: 20pt;
     font-weight: 700;
-    color: #0E2A4D;
+    color: #000000;
     padding: 2px 0;
-    line-height: 1.3;
+    line-height: 1.35;
   }
-  .p3x-header.purple h1 { color: #4C1D95; }
-  .p3x-header p { font-size: 15pt; color: #1E293B; margin-top: 2px; }
+  .p3x-header p { font-size: 15.5pt; font-weight: 400; color: #1E293B; margin-top: 2px; line-height: 1.4; }
   .p3x-table {
     width: 100%;
     border-collapse: collapse;
@@ -848,19 +865,20 @@
     margin-bottom: 14px;
   }
   .p3x-table th, .p3x-table td {
-    border: 1px solid #64748B;
-    padding: 4px 5px;
+    border: 1px solid #475569;
+    padding: 4px 6px;
     text-align: center;
     vertical-align: middle;
-    line-height: 1.35;
+    line-height: 1.4;
+    overflow: visible;
   }
   .p3x-table th { background: #0E2A4D; color: #FFFFFF; font-weight: 700; font-size: 15pt; }
   .p3x-table.purple th { background: #4C1D95; }
-  .p3x-table th.sub { background: #EBF2FC; color: #000000; font-size: 14pt; }
+  .p3x-table th.sub { background: #EBF2FC; color: #000000; font-size: 14pt; font-weight: 700; }
   .p3x-table.purple th.sub { background: #F3E8FF; }
-  .p3x-table td.left { text-align: left; padding-left: 10px; font-weight: 700; }
-  .p3x-table td.avg { background: #FEF3C7; font-weight: 700; color: #78350F; }
-  .p3x-table td.rnk { background: #EBF2FC; font-weight: 700; color: #1E3A8A; }
+  .p3x-table td.left { text-align: left; padding-left: 10px; font-weight: 400; }
+  .p3x-table td.avg { background: #FEF3C7; font-weight: 700; color: #000000; }
+  .p3x-table td.rnk { background: #EBF2FC; font-weight: 700; color: #000000; }
   .p3x-podium {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -868,24 +886,27 @@
     margin-bottom: 14px;
   }
   .p3x-pbox {
-    border: 1.5px solid #94A3B8;
-    border-radius: 8px;
+    border: 1px solid #64748B;
+    border-radius: 6px;
     padding: 8px 12px;
     background: #F8FAFC;
   }
-  .p3x-pbox.p1 { background: #FEF3C7; border-color: #D97706; }
-  .p3x-pbox .lbl { font-size: 14pt; font-weight: 700; color: #334155; }
+  .p3x-pbox.p1 { background: #FEF3C7; border-color: #B45309; }
+  .p3x-pbox .lbl { font-size: 14.5pt; font-weight: 700; color: #1E293B; }
   .p3x-pbox .val { font-size: 17pt; font-weight: 700; color: #000000; margin-top: 2px; }
-  .p3x-pbox .sc { font-size: 14.5pt; font-weight: 700; color: #92400E; }
+  .p3x-pbox .sc { font-size: 14.5pt; font-weight: 400; color: #334155; }
   .p3x-sig {
     display: flex;
     justify-content: space-between;
     gap: 24px;
-    margin-top: 18px;
-    padding-top: 10px;
+    margin-top: 22px;
+    padding-top: 8px;
     font-size: 16pt;
+    font-weight: 400;
     color: #000000;
+    line-height: 1.5;
     break-inside: avoid;
+    page-break-inside: avoid;
   }
   .p3x-sig-col { text-align: center; flex: 1; }
   .p3x-ann-grid {
@@ -894,23 +915,72 @@
     gap: 10px;
   }
   .p3x-ann-box {
-    border: 1px solid #94A3B8;
+    border: 1px solid #64748B;
     border-radius: 6px;
     padding: 8px 12px;
     background: #FFFFFF;
     break-inside: avoid;
+    page-break-inside: avoid;
+    overflow: visible;
   }
-  .p3x-ann-box h4 { font-size: 16pt; font-weight: 700; color: #0E2A4D; border-bottom: 1px solid #CBD5E1; padding-bottom: 3px; margin-bottom: 5px; }
-  .p3x-ann-box div { font-size: 15pt; margin-bottom: 2px; }
+  .p3x-ann-box h4 {
+    font-size: 16pt;
+    font-weight: 700;
+    color: #000000;
+    border-bottom: 1px solid #CBD5E1;
+    padding: 2px 0 4px;
+    margin-bottom: 5px;
+    line-height: 1.38;
+  }
+  .p3x-ann-box div { font-size: 15pt; font-weight: 400; margin-bottom: 2px; line-height: 1.42; color: #000000; }
+
+  /* Repeating Page-Frame Table for Exact Margins on Every Printed Page (Zero URL Header/Footer) */
+  table.print3x-page-frame {
+    width: 100%;
+    border-collapse: collapse;
+    border: none !important;
+    background: #FFFFFF !important;
+  }
+  table.print3x-page-frame > thead > tr > td,
+  table.print3x-page-frame > tbody > tr > td,
+  table.print3x-page-frame > tfoot > tr > td {
+    border: none !important;
+    padding: 0;
+    text-align: left;
+    vertical-align: top;
+    background: #FFFFFF !important;
+  }
+  table.print3x-page-frame .p3x-margin-top { height: 18mm; }
+  table.print3x-page-frame .p3x-margin-bottom { height: 15mm; }
+  table.print3x-page-frame .p3x-frame-body { padding: 0 18mm 0 22mm !important; }
+  table.print3x-page-frame.is-landscape .p3x-margin-top { height: 12mm; }
+  table.print3x-page-frame.is-landscape .p3x-margin-bottom { height: 10mm; }
+  table.print3x-page-frame.is-landscape .p3x-frame-body { padding: 0 12mm !important; }
 
   @media print {
     * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-    body.printing-print3x { background: #FFFFFF !important; padding: 0 !important; margin: 0 !important; }
+    body.printing-print3x {
+      background: #FFFFFF !important;
+      color: #000000 !important;
+      color-scheme: light !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      overflow: visible !important;
+    }
     body.printing-print3x > *:not(#print3x-root) { display: none !important; }
-    body.printing-print3x > #print3x-root { display: block !important; width: 100% !important; }
-    .p3x-sheet { padding: 0 !important; }
+    body.printing-print3x > #print3x-root {
+      display: block !important;
+      position: static !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: visible !important;
+    }
+    body.printing-print3x .p3x-sheet { padding: 0 !important; margin: 0 !important; }
     thead { display: table-header-group; }
+    tfoot { display: table-footer-group; }
     tr, .p3x-pbox, .p3x-sig, .p3x-ann-box { break-inside: avoid; page-break-inside: avoid; }
+    h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
   }
 
   @media (max-width: 720px) {
@@ -2500,6 +2570,7 @@ function buildPrintSheetConfig(kind, param) {
           <p>${sub}</p>
         </div>
         <div class="p3x-ann-grid">${boxes.join('')}</div>
+        ${sigBlock}
       </div>
     `;
     return { html, orientation: 'portrait', filename: 'ประกาศผลการแข่งขันทั้งหมด_ศรีเสาวภาค2569' };
@@ -2585,20 +2656,33 @@ function buildPrintSheetConfig(kind, param) {
   }
 }
 
-/* ==================== PRINT-3X STAGE 2: DYNAMIC @PAGE + DIRECT-BODY PRINT ==================== */
-function printReportA4(kind, param) {
+/* ==================== PRINT-3X STAGE 2: REPEATING PAGE-FRAME + DYNAMIC @PAGE ==================== */
+async function printReportA4(kind, param) {
   const cfg = buildPrintSheetConfig(kind, param);
   const root = document.getElementById('print3x-root');
-  root.innerHTML = cfg.html;
+  const isLand = cfg.orientation === 'landscape';
+
+  // Wrap inside print3x-page-frame so @page margin:0 hides browser URL/date headers while preserving exact official margins on EVERY page
+  root.innerHTML = `
+    <table class="print3x-page-frame ${isLand ? 'is-landscape' : ''}">
+      <thead><tr><td><div class="p3x-margin-top"></div></td></tr></thead>
+      <tbody><tr><td class="p3x-frame-body">${cfg.html}</td></tr></tbody>
+      <tfoot><tr><td><div class="p3x-margin-bottom"></div></td></tr></tfoot>
+    </table>
+  `;
 
   const oldStyle = document.getElementById('print3x-dynamic-style');
   if (oldStyle) oldStyle.remove();
   const styleEl = document.createElement('style');
   styleEl.id = 'print3x-dynamic-style';
-  styleEl.textContent = cfg.orientation === 'landscape'
-    ? '@page { size: A4 landscape; margin: 10mm 8mm 10mm 8mm; }'
-    : '@page { size: A4 portrait; margin: 14mm 12mm 14mm 12mm; }';
+  styleEl.textContent = isLand
+    ? '@page { size: A4 landscape; margin: 0; }'
+    : '@page { size: A4 portrait; margin: 0; }';
   document.head.appendChild(styleEl);
+
+  if (document.fonts && document.fonts.ready) {
+    try { await document.fonts.ready; } catch (e) {}
+  }
 
   document.body.classList.add('printing-print3x');
   let cleaned = false;
@@ -2611,8 +2695,8 @@ function printReportA4(kind, param) {
     root.innerHTML = '';
   };
   window.addEventListener('afterprint', cleanup, { once: true });
-  setTimeout(cleanup, 3500);
-  setTimeout(() => window.print(), 80);
+  setTimeout(cleanup, 5000);
+  requestAnimationFrame(() => requestAnimationFrame(() => window.print()));
 }
 
 /* ==================== PRINT-3X STAGE 3: OFF-SCREEN HD PNG EXPORT ==================== */
