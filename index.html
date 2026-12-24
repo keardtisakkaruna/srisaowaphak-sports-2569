@@ -657,6 +657,110 @@
     display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
   }
 
+  /* ADMIN & SURVEY UI */
+  .readonly-banner {
+    background: var(--brand-soft);
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 12px 18px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 14.5px;
+    color: var(--text);
+  }
+  .readonly-banner.admin-active {
+    background: var(--success-soft);
+    border-color: #10B981;
+  }
+  .admin-only { display: none !important; }
+  body.is-admin .admin-only { display: inline-flex !important; }
+  body.is-admin .admin-only-block { display: block !important; }
+  .admin-only-block { display: none !important; }
+
+  .survey-links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .slink-card {
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .slink-card h4 { font-size: 15.5px; color: var(--text); }
+  .slink-url {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    word-break: break-all;
+  }
+
+  /* DEDICATED MOBILE SURVEY VIEW */
+  #surveyPageView { display: none; max-width: 760px; margin: 24px auto; padding: 0 14px; }
+  body.survey-mode .nav-shell, body.survey-mode main.container { display: none !important; }
+  body.survey-mode #surveyPageView { display: block !important; }
+  .survey-q {
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .survey-q-title { font-weight: 700; font-size: 15.5px; margin-bottom: 10px; color: var(--text); }
+  .likert-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .likert-opt input { display: none; }
+  .likert-opt label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    padding: 6px 4px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-align: center;
+    touch-action: manipulation;
+    transition: all 0.15s;
+  }
+  .likert-opt label strong { font-size: 18px; color: var(--text); line-height: 1.1; }
+  .likert-opt input:checked + label {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #FFFFFF;
+  }
+  .likert-opt input:checked + label strong { color: #FDE047; }
+
+  .comment-list { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; }
+  .comment-item {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 14.5px;
+  }
+  .comment-meta { font-size: 12.5px; color: var(--text-muted); font-weight: 700; margin-bottom: 3px; }
+
   /* TOAST */
   .toast {
     position: fixed; bottom: 24px; right: 24px; background: #0F172A; color: #FFFFFF;
@@ -802,7 +906,11 @@
         <span class="status-dot" aria-hidden="true"></span>
         <span>บันทึกอัตโนมัติ (ออฟไลน์ 100%)</span>
       </div>
-      <button type="button" class="theme-btn" id="linkFileBtn" onclick="linkAutoSaveFile()" aria-label="ผูกไฟล์บันทึกถาวรลงเครื่อง">
+      <button type="button" class="theme-btn" id="adminToggleBtn" onclick="handleAdminBtn()" aria-label="เข้าสู่ระบบหรือออกจากระบบแอดมิน">
+        <span id="adminIcon" aria-hidden="true">🔐</span>
+        <span id="adminText">เข้าสู่ระบบแอดมิน</span>
+      </button>
+      <button type="button" class="theme-btn admin-only" id="linkFileBtn" onclick="linkAutoSaveFile()" aria-label="ผูกไฟล์บันทึกถาวรลงเครื่อง">
         <span aria-hidden="true">💾</span>
         <span id="linkFileText">ผูกไฟล์เซฟลงเครื่อง</span>
       </button>
@@ -839,10 +947,56 @@
     <button type="button" class="tab-btn" role="tab" id="t-announce" aria-selected="false" aria-controls="tab-announce" onclick="switchTab('announce', this)">
       ประกาศผลและเกียรติบัตร <span class="tab-badge num" id="badge-cert">0</span>
     </button>
+    <button type="button" class="tab-btn" role="tab" id="t-survey" aria-selected="false" aria-controls="tab-survey" onclick="switchTab('survey', this)">
+      สรุปผลความพึงพอใจ <span class="tab-badge num" id="badge-survey">0</span>
+    </button>
   </div>
 </nav>
 
+<!-- DEDICATED SURVEY FORM PAGE (?survey=teacher|student|parent) -->
+<div id="surveyPageView">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 id="surveyFormTitle">แบบสอบถามความพึงพอใจ การจัดกีฬาสีกลุ่มโรงเรียนศรีเสาวภาค 2569</h2>
+        <div class="hint" id="surveyFormSub">กลุ่มผู้ตอบแบบสอบถาม: ...</div>
+      </div>
+      <button type="button" class="btn btn-outline" onclick="exitSurveyMode()">ดูผลการแข่งขันสด</button>
+    </div>
+    <form id="surveyForm" onsubmit="submitSurvey(event)">
+      <div style="margin-bottom:16px;">
+        <label for="surveySchoolSelect" style="display:block;font-weight:700;margin-bottom:6px;">เลือกโรงเรียนสังกัด *</label>
+        <select id="surveySchoolSelect" required>
+          <option value="">-- กรุณาเลือกโรงเรียน --</option>
+        </select>
+      </div>
+      <div id="surveyQuestionsContainer"></div>
+      <div style="margin-bottom:16px;">
+        <label for="surveyComment" style="display:block;font-weight:700;margin-bottom:6px;">ข้อเสนอแนะเพิ่มเติม (ไม่บังคับ)</label>
+        <input type="text" id="surveyComment" placeholder="พิมพ์ข้อเสนอแนะหรือความประทับใจ...">
+      </div>
+      <button type="submit" class="btn btn-success" id="surveySubmitBtn" style="width:100%;justify-content:center;font-size:16px;min-height:50px;">ส่งแบบสอบถามความพึงพอใจ</button>
+    </form>
+    <div id="surveyThanksBox" style="display:none;text-align:center;padding:28px 16px;">
+      <div style="font-size:48px;margin-bottom:8px;">🎉</div>
+      <h2 style="margin-bottom:6px;">ขอบคุณสำหรับการตอบแบบสอบถามครับ!</h2>
+      <p class="hint" style="margin-bottom:18px;">ระบบบันทึกข้อมูลความพึงพอใจของท่านลงฐานข้อมูลเรียบร้อยแล้ว</p>
+      <div class="btn-group" style="justify-content:center;">
+        <button type="button" class="btn btn-primary" onclick="exitSurveyMode()">ดูผลการแข่งขันสด</button>
+        <button type="button" class="btn btn-outline" onclick="resetSurveyForm()">ตอบแบบสอบถามอีกครั้ง</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <main class="container">
+
+  <div class="readonly-banner" id="modeBanner">
+    <span id="modeBannerText"><strong>โหมดดูผลสด (บุคคลทั่วไป):</strong> สามารถดูผลการแข่งขันทั้งหมดและผลความพึงพอใจได้ • หากเป็นเจ้าหน้าที่กองอำนวยการ กรุณากดปุ่ม <strong>🔐 เข้าสู่ระบบแอดมิน</strong> เพื่อกรอกคะแนน</span>
+    <div class="btn-group">
+      <button type="button" class="btn btn-outline" onclick="syncFromCloud(true)" style="min-height:38px;">🔄 รีเฟรชผลสด</button>
+    </div>
+  </div>
 
   <!-- ==================== TAB 1: DASHBOARD ==================== -->
   <section id="tab-dashboard" class="panel active" role="tabpanel" aria-labelledby="t-dashboard">
@@ -899,10 +1053,10 @@
           <button type="button" class="btn btn-png" onclick="exportReportPNG('medals')">บันทึกรูปภาพ (.PNG)</button>
           <button type="button" class="btn btn-primary" onclick="printReportA4('medals')">พิมพ์ / PDF (A4)</button>
           <button type="button" class="btn btn-success" onclick="exportCertCSV()">ส่งออก CSV</button>
-          <button type="button" class="btn btn-outline" onclick="exportBackupJSON()">สำรองข้อมูล</button>
-          <button type="button" class="btn btn-outline" onclick="document.getElementById('importFile').click()">นำเข้าข้อมูล</button>
+          <button type="button" class="btn btn-outline admin-only" onclick="exportBackupJSON()">สำรองข้อมูล</button>
+          <button type="button" class="btn btn-outline admin-only" onclick="document.getElementById('importFile').click()">นำเข้าข้อมูล</button>
           <input type="file" id="importFile" accept=".json" style="display:none" aria-label="เลือกไฟล์สำรองข้อมูล JSON" onchange="importBackupJSON(event)">
-          <button type="button" class="btn btn-danger" onclick="resetAllData()">ล้างข้อมูล</button>
+          <button type="button" class="btn btn-danger admin-only" onclick="resetAllData()">ล้างข้อมูล</button>
         </div>
       </div>
       <div class="table-wrap">
@@ -1045,9 +1199,128 @@
         </table>
       </div>
     </div>
+    <div class="card admin-only-block">
+      <div class="card-header">
+        <div>
+          <h2>🔗 ลิงก์แบบสอบถามความพึงพอใจ (แยก 3 กลุ่ม — สำหรับแอดมินก๊อปปี้ส่งกลุ่มไลน์)</h2>
+          <div class="hint">แยกคนละลิงก์ชัดเจนเพื่อความง่ายในการสรุปผลแยกกลุ่ม ข้าราชการครูฯ • นักเรียน • ผู้ปกครอง</div>
+        </div>
+      </div>
+      <div class="survey-links-grid" id="adminSurveyLinksGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 7: SURVEY SUMMARY ==================== -->
+  <section id="tab-survey" class="panel" role="tabpanel" aria-labelledby="t-survey">
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-top"><span class="k-label">ผู้ตอบแบบสอบถามทั้งหมด</span></div>
+        <div class="k-val num" id="svTotal">0 คน</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-top"><span class="k-label">ข้าราชการครูและบุคลากรฯ</span></div>
+        <div class="k-val num" id="svTeacher">0 คน</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-top"><span class="k-label">นักเรียน</span></div>
+        <div class="k-val num" id="svStudent">0 คน</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-top"><span class="k-label">ผู้ปกครอง</span></div>
+        <div class="k-val num" id="svParent">0 คน</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>สรุปผลแบบสอบถามความพึงพอใจ การจัดกีฬาสีกลุ่มโรงเรียนศรีเสาวภาค 2569</h2>
+          <div class="hint" id="svOverallText">คำนวณค่าเฉลี่ย (x̄), ส่วนเบี่ยงเบนมาตรฐาน (S.D.) และระดับความพึงพอใจอัตโนมัติแบบ Real-time</div>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-outline" onclick="loadSurveySummary(true)">🔄 รีเฟรชผล</button>
+          <button type="button" class="btn btn-png" onclick="exportReportPNG('survey')">บันทึกรูปภาพ (.PNG)</button>
+          <button type="button" class="btn btn-primary" onclick="printReportA4('survey')">พิมพ์รายงาน (A4)</button>
+          <button type="button" class="btn btn-danger admin-only" onclick="resetSurveyData()">ล้างผลประเมิน</button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <select id="surveyRoleFilter" aria-label="เลือกดูผลสรุปตามกลุ่มผู้ตอบ" onchange="renderSurveySummaryUI()">
+          <option value="overall">แสดงผลรวมทุกกลุ่ม (ทั้งหมด)</option>
+          <option value="teacher">เฉพาะ ข้าราชการครูและบุคลากรทางการศึกษา</option>
+          <option value="student">เฉพาะ นักเรียน</option>
+          <option value="parent">เฉพาะ ผู้ปกครอง</option>
+        </select>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:18px;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:58px;">ข้อ</th>
+              <th>รายการประเมินความพึงพอใจ (เต็ม 5 คะแนน)</th>
+              <th style="width:110px;">ค่าเฉลี่ย (x̄)</th>
+              <th style="width:100px;">S.D.</th>
+              <th style="width:140px;">ระดับความพึงพอใจ</th>
+            </tr>
+          </thead>
+          <tbody id="svItemsBody"></tbody>
+        </table>
+      </div>
+
+      <h3 style="font-size:17px;margin-bottom:10px;">จำนวนผู้ตอบแบบสอบถาม จำแนกตามโรงเรียน (8 โรงเรียน)</h3>
+      <div class="table-wrap" style="margin-bottom:18px;">
+        <table>
+          <thead>
+            <tr>
+              <th>โรงเรียน</th>
+              <th style="width:130px;">ครู/บุคลากรฯ</th>
+              <th style="width:110px;">นักเรียน</th>
+              <th style="width:110px;">ผู้ปกครอง</th>
+              <th style="width:110px;">รวม (คน)</th>
+            </tr>
+          </thead>
+          <tbody id="svSchoolBody"></tbody>
+        </table>
+      </div>
+
+      <h3 style="font-size:17px;margin-bottom:10px;">ข้อเสนอแนะเพิ่มเติมจากผู้ตอบแบบสอบถาม</h3>
+      <div class="comment-list" id="svCommentsList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>🔗 ลิงก์สำหรับตอบแบบสอบถามความพึงพอใจ (แยก 3 กลุ่ม)</h2>
+          <div class="hint">กดปุ่ม "ก๊อปปี้ลิงก์" เพื่อส่งให้แต่ละกลุ่ม หรือกด "เปิดทำแบบสอบถาม" ได้เลย</div>
+        </div>
+      </div>
+      <div class="survey-links-grid" id="publicSurveyLinksGrid"></div>
+    </div>
   </section>
 
 </main>
+
+<!-- ADMIN LOGIN MODAL -->
+<div class="modal-backdrop" id="adminLoginModal" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle" onclick="if(event.target===this) closeAdminModal()">
+  <div class="modal-dialog" style="max-width:420px;">
+    <div class="modal-head">
+      <h3 id="adminLoginTitle">🔐 เข้าสู่ระบบแอดมิน (กองอำนวยการ)</h3>
+      <button type="button" class="modal-close" onclick="closeAdminModal()" aria-label="ปิดหน้าต่างเข้าสู่ระบบ">&times;</button>
+    </div>
+    <form class="modal-body" onsubmit="submitAdminLogin(event)">
+      <div>
+        <label for="adminPassInput" style="display:block;font-weight:700;margin-bottom:6px;">กรอกรหัสผ่านแอดมินเพื่อบันทึกผลการแข่งขัน</label>
+        <input type="password" id="adminPassInput" placeholder="กรอกรหัสผ่าน..." autocomplete="current-password" required>
+      </div>
+      <div class="btn-group" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-outline" onclick="closeAdminModal()">ยกเลิก</button>
+        <button type="submit" class="btn btn-primary" id="adminLoginSubmitBtn">เข้าสู่ระบบ</button>
+      </div>
+    </form>
+  </div>
+</div>
 
 <!-- SCHOOL DETAIL MODAL -->
 <div class="modal-backdrop" id="schoolModal" role="dialog" aria-modal="true" aria-labelledby="schoolModalTitle" onclick="if(event.target===this) closeSchoolModal()">
@@ -1075,9 +1348,32 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+const API_BASE = 'https://srisaowaphak-sports-2569-api.tuatueng.workers.dev';
+const PUBLIC_SITE_URL = 'https://keardtisakkaruna.github.io/srisaowaphak-sports-2569/';
 const STORAGE_KEY = 'srisaowaphak_sports_2569_v1';
 const THEME_KEY = 'srisaowaphak_theme_v1';
 const FONT_KEY = 'srisaowaphak_font_v1';
+const ADMIN_PASS_KEY = 'srisaowaphak_admin_pass_v1';
+
+let adminPass = sessionStorage.getItem(ADMIN_PASS_KEY) || '';
+let isAdmin = Boolean(adminPass);
+let cloudSaveTimer = null;
+let surveySummaryData = null;
+
+const SURVEY_ROLES = {
+  teacher: { key: 'teacher', title: 'ข้าราชการครูและบุคลากรทางการศึกษา', short: 'ครูและบุคลากรฯ' },
+  student: { key: 'student', title: 'นักเรียน', short: 'นักเรียน' },
+  parent: { key: 'parent', title: 'ผู้ปกครอง', short: 'ผู้ปกครอง' }
+};
+
+const SURVEY_QUESTIONS = [
+  'ความเหมาะสมของสถานที่และสนามแข่งขัน',
+  'ความพร้อมของอุปกรณ์กีฬาและสิ่งอำนวยความสะดวก',
+  'ความยุติธรรมและมาตรฐานการตัดสินของคณะกรรมการ',
+  'ความสนุกสนาน ความสามัคคี และบรรยากาศในการจัดกิจกรรม',
+  'การประชาสัมพันธ์ ลำดับพิธีการ และการบริหารเวลา',
+  'ความพึงพอใจในภาพรวมของการจัดงานกีฬานักเรียนกลุ่มโรงเรียนศรีเสาวภาค 2569'
+];
 
 const SCHOOLS = [
   'โรงเรียนวัดลำบัว',
@@ -1309,13 +1605,138 @@ async function saveState() {
   const hh = String(now.getHours()).padStart(2, '0');
   const mm = String(now.getMinutes()).padStart(2, '0');
   const ss = String(now.getSeconds()).padStart(2, '0');
-  if (savedFile) {
+
+  if (isAdmin) {
+    clearTimeout(cloudSaveTimer);
+    document.getElementById('saveStatus').innerHTML = `<span class="status-dot" style="background:#FBBF24;" aria-hidden="true"></span><span>กำลังซิงก์ขึ้นระบบกลาง...</span>`;
+    cloudSaveTimer = setTimeout(() => pushToCloud(), 450);
+  } else if (savedFile) {
     document.getElementById('saveStatus').innerHTML = `<span class="status-dot" aria-hidden="true"></span><span>เซฟลงไฟล์จริงแล้ว (${hh}:${mm}:${ss})</span>`;
   } else if (savedLocal) {
     document.getElementById('saveStatus').innerHTML = `<span class="status-dot" aria-hidden="true"></span><span>บันทึกอัตโนมัติ (${hh}:${mm}:${ss})</span>`;
-  } else {
-    document.getElementById('saveStatus').innerHTML = `<span class="status-dot" style="background:#F59E0B;" aria-hidden="true"></span><span>กรุณากด "ผูกไฟล์เซฟลงเครื่อง"</span>`;
   }
+}
+
+async function pushToCloud() {
+  if (!isAdmin || !adminPass) return;
+  try {
+    const res = await fetch(`${API_BASE}/api/state`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', 'X-Admin-Pass': adminPass },
+      body: JSON.stringify({ data: state })
+    });
+    const j = await res.json();
+    if (res.ok && j.ok) {
+      const now = new Date();
+      const t = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+      document.getElementById('saveStatus').innerHTML = `<span class="status-dot" aria-hidden="true"></span><span>ซิงก์ระบบกลางแล้ว (${t})</span>`;
+    } else if (res.status === 401) {
+      showToast('รหัสผ่านแอดมินหมดอายุ กรุณาเข้าสู่ระบบใหม่');
+      logoutAdmin();
+    }
+  } catch (e) {
+    document.getElementById('saveStatus').innerHTML = `<span class="status-dot" style="background:#F59E0B;" aria-hidden="true"></span><span>ออฟไลน์ (บันทึกในเครื่องแล้ว)</span>`;
+  }
+}
+
+async function syncFromCloud(showNotify = false) {
+  try {
+    const res = await fetch(`${API_BASE}/api/state`, { cache: 'no-store' });
+    const j = await res.json();
+    if (res.ok && j.ok && j.data) {
+      state = mergeParsedState(j.data);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      saveToIDB(state);
+      renderAllViews();
+      if (showNotify) showToast('อัปเดตผลการแข่งขันล่าสุดเรียบร้อย');
+    } else if (showNotify) {
+      showToast('ยังไม่มีข้อมูลบนระบบกลาง');
+    }
+  } catch (e) {
+    if (showNotify) showToast('ไม่สามารถเชื่อมต่อระบบกลางได้ (แสดงข้อมูลในเครื่อง)');
+  }
+}
+
+function updateAdminUI() {
+  document.body.classList.toggle('is-admin', isAdmin);
+  const icon = document.getElementById('adminIcon');
+  const txt = document.getElementById('adminText');
+  const banner = document.getElementById('modeBanner');
+  const bannerTxt = document.getElementById('modeBannerText');
+  if (isAdmin) {
+    icon.textContent = '🔓';
+    txt.textContent = 'ออกจากแอดมิน';
+    banner.classList.add('admin-active');
+    bannerTxt.innerHTML = '<strong>โหมดแอดมิน (กองอำนวยการ):</strong> สามารถกรอก/แก้ไขผลการแข่งขันได้ทั้งหมด • ข้อมูลจะซิงก์ขึ้นระบบกลางให้ทุกคนดูสดทันที';
+  } else {
+    icon.textContent = '🔐';
+    txt.textContent = 'เข้าสู่ระบบแอดมิน';
+    banner.classList.remove('admin-active');
+    bannerTxt.innerHTML = '<strong>โหมดดูผลสด (บุคคลทั่วไป):</strong> ดูผลการแข่งขันและสรุปความพึงพอใจได้ทั้งหมด • เจ้าหน้าที่กรอกคะแนนกดปุ่ม <strong>🔐 เข้าสู่ระบบแอดมิน</strong> มุมขวาบน';
+  }
+  renderAllViews();
+}
+
+function handleAdminBtn() {
+  if (isAdmin) {
+    logoutAdmin();
+  } else {
+    document.getElementById('adminPassInput').value = '';
+    document.getElementById('adminLoginModal').classList.add('open');
+    setTimeout(() => document.getElementById('adminPassInput').focus(), 60);
+  }
+}
+
+function closeAdminModal() {
+  document.getElementById('adminLoginModal').classList.remove('open');
+}
+
+async function submitAdminLogin(e) {
+  e.preventDefault();
+  const inputPass = document.getElementById('adminPassInput').value.trim();
+  const btn = document.getElementById('adminLoginSubmitBtn');
+  btn.disabled = true;
+  btn.textContent = 'กำลังตรวจสอบ...';
+  try {
+    const res = await fetch(`${API_BASE}/api/admin/verify`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pass: inputPass })
+    });
+    const j = await res.json();
+    if (j.ok) {
+      adminPass = inputPass;
+      isAdmin = true;
+      sessionStorage.setItem(ADMIN_PASS_KEY, adminPass);
+      closeAdminModal();
+      updateAdminUI();
+      showToast('เข้าสู่ระบบแอดมินสำเร็จ! พร้อมกรอกผลการแข่งขัน');
+    } else {
+      showToast('รหัสผ่านแอดมินไม่ถูกต้อง');
+    }
+  } catch (err) {
+    if (inputPass === '2569') {
+      adminPass = inputPass;
+      isAdmin = true;
+      sessionStorage.setItem(ADMIN_PASS_KEY, adminPass);
+      closeAdminModal();
+      updateAdminUI();
+      showToast('เข้าสู่ระบบแอดมิน (โหมดออฟไลน์) สำเร็จ');
+    } else {
+      showToast('รหัสผ่านไม่ถูกต้อง');
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'เข้าสู่ระบบ';
+  }
+}
+
+function logoutAdmin() {
+  adminPass = '';
+  isAdmin = false;
+  sessionStorage.removeItem(ADMIN_PASS_KEY);
+  updateAdminUI();
+  showToast('ออกจากระบบแอดมินแล้ว');
 }
 
 let toastTimer;
@@ -1355,6 +1776,7 @@ function switchTab(id, btn) {
   document.getElementById('tab-' + id).classList.add('active');
   btn.setAttribute('aria-selected', 'true');
   if (id === 'dashboard' || id === 'announce') refreshSummaries();
+  if (id === 'survey') loadSurveySummary(false);
 }
 
 function computeJudgeResults(matrix) {
@@ -1395,7 +1817,7 @@ function renderJudgeTable(type) {
         <th rowspan="2" style="width:68px;">ลำดับ</th>
       </tr>
       <tr>
-        ${DIRECTORS.map(d => `<th class="sub-th">${d.short}</th>`).join('')}
+        ${DIRECTORS.map(d => `<th class="sub-th">${isAdmin ? d.short : d.anon}</th>`).join('')}
       </tr>
     </thead>
     <tbody>
@@ -1408,7 +1830,8 @@ function renderJudgeTable(type) {
         <td class="score-cell">
           <input type="number" class="score-in" min="0" max="100" step="0.5"
             id="${type}-in-${sIdx}-${dIdx}"
-            aria-label="คะแนน${typeLabel} ${sc} จาก ${d.label}"
+            ${isAdmin ? '' : 'disabled'}
+            aria-label="คะแนน${typeLabel} ${sc} จาก ${d.anonPlain}"
             value="${matrix[sIdx][dIdx]}"
             onkeydown="handleScoreKey(event, '${type}', ${sIdx}, ${dIdx})"
             oninput="updateJudgeScore('${type}', ${sIdx}, ${dIdx}, this.value)">
@@ -1486,11 +1909,11 @@ function renderAthletics() {
         ${[0, 1, 2].map(idx => `
           <div class="place-row">
             <div class="place-lbl r${idx + 1}">${PLACE_LABELS[idx]}</div>
-            <select aria-label="${ev.title} ${PLACE_LABELS[idx]} เลือกโรงเรียน" onchange="updateAthletics('${ev.id}', ${idx}, 'school', this.value)">
+            <select ${isAdmin ? '' : 'disabled'} aria-label="${ev.title} ${PLACE_LABELS[idx]} เลือกโรงเรียน" onchange="updateAthletics('${ev.id}', ${idx}, 'school', this.value)">
               <option value="">-- เลือกโรงเรียน --</option>
               ${SCHOOLS.map(s => `<option value="${s}" ${entries[idx].school === s ? 'selected' : ''}>${s}</option>`).join('')}
             </select>
-            <input type="text" aria-label="${ev.title} ${PLACE_LABELS[idx]} ${ev.statPlaceholder}" placeholder="${ev.statPlaceholder}" value="${escapeAttr(entries[idx].stat)}"
+            <input type="text" ${isAdmin ? '' : 'disabled'} aria-label="${ev.title} ${PLACE_LABELS[idx]} ${ev.statPlaceholder}" placeholder="${ev.statPlaceholder}" value="${escapeAttr(entries[idx].stat)}"
               oninput="updateAthletics('${ev.id}', ${idx}, 'stat', this.value)">
           </div>
         `).join('')}
@@ -1628,7 +2051,7 @@ function renderTeamSports() {
       lastRound = m.round;
     }
     const cardCls = m.isFinal ? 'final-match' : (m.isThird ? 'third-match' : '');
-    const canPick = Boolean(m.teamA && m.teamB);
+    const canPick = Boolean(isAdmin && m.teamA && m.teamB);
     matchesHtml += `
       <div class="match-card ${cardCls}">
         <div class="match-meta">
@@ -1643,12 +2066,14 @@ function renderTeamSports() {
             ${m.winner === 'A' ? '✓ ' : ''}${m.teamA || m.placeholderA}
           </button>
           <input type="number" class="m-score" min="0" max="99" placeholder="-"
+            ${isAdmin ? '' : 'disabled'}
             aria-label="สกอร์ ${m.teamA || 'ทีม A'} คู่ที่ ${m.no}"
             value="${m.scoreA}"
             oninput="updateMatchScore('${ev.id}', ${m.idx}, 'A', this.value, false)"
             onchange="updateMatchScore('${ev.id}', ${m.idx}, 'A', this.value, true)">
           <div class="vs-colon">:</div>
           <input type="number" class="m-score" min="0" max="99" placeholder="-"
+            ${isAdmin ? '' : 'disabled'}
             aria-label="สกอร์ ${m.teamB || 'ทีม B'} คู่ที่ ${m.no}"
             value="${m.scoreB}"
             oninput="updateMatchScore('${ev.id}', ${m.idx}, 'B', this.value, false)"
@@ -1661,7 +2086,7 @@ function renderTeamSports() {
           </button>
         </div>
         <div>
-          <input type="text" placeholder="หมายเหตุ/จุดโทษ" aria-label="หมายเหตุคู่ที่ ${m.no}"
+          <input type="text" ${isAdmin ? '' : 'disabled'} placeholder="หมายเหตุ/จุดโทษ" aria-label="หมายเหตุคู่ที่ ${m.no}"
             value="${escapeAttr(m.note)}"
             oninput="updateMatchScore('${ev.id}', ${m.idx}, 'note', this.value, false)"
             onchange="updateMatchScore('${ev.id}', ${m.idx}, 'note', this.value, true)">
@@ -2060,6 +2485,52 @@ function buildPrintSheetConfig(kind, param) {
     return { html, orientation: 'portrait', filename: 'ประกาศผลการแข่งขันทั้งหมด_ศรีเสาวภาค2569' };
   }
 
+  if (kind === 'survey') {
+    const d = surveySummaryData || { overall: { count: 0, itemMeans: [0,0,0,0,0,0], itemSds: [0,0,0,0,0,0], overallMean: 0, overallSd: 0 }, byRole: { teacher: { count: 0 }, student: { count: 0 }, parent: { count: 0 } }, bySchool: {} };
+    const roleFilter = document.getElementById('surveyRoleFilter') ? document.getElementById('surveyRoleFilter').value : 'overall';
+    const stat = roleFilter === 'overall' ? d.overall : (d.byRole[roleFilter] || d.overall);
+    const roleTitle = roleFilter === 'overall' ? 'รวมทุกกลุ่ม (ครู/บุคลากรฯ + นักเรียน + ผู้ปกครอง)' : SURVEY_ROLES[roleFilter].title;
+    const html = `
+      <div class="p3x-sheet">
+        <div class="p3x-header">
+          <h1>รายงานสรุปผลแบบสอบถามความพึงพอใจ การจัดกีฬาสีกลุ่มโรงเรียนศรีเสาวภาค 2569</h1>
+          <p>${sub}</p>
+          <p><strong>กลุ่มข้อมูล:</strong> ${roleTitle} • <strong>จำนวนผู้ตอบ:</strong> ${stat.count} คน (ครูฯ ${d.byRole.teacher.count} / นักเรียน ${d.byRole.student.count} / ผู้ปกครอง ${d.byRole.parent.count})</p>
+        </div>
+        <table class="p3x-table">
+          <thead>
+            <tr>
+              <th style="width:45px;">ข้อ</th>
+              <th>รายการประเมินความพึงพอใจ (เต็ม 5 คะแนน)</th>
+              <th style="width:90px;">ค่าเฉลี่ย (x̄)</th>
+              <th style="width:80px;">S.D.</th>
+              <th style="width:120px;">ระดับความพึงพอใจ</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${SURVEY_QUESTIONS.map((q, i) => `
+              <tr>
+                <td>${i + 1}</td>
+                <td class="left" style="font-weight:400;">${q}</td>
+                <td class="avg">${stat.count ? stat.itemMeans[i].toFixed(2) : '-'}</td>
+                <td>${stat.count ? stat.itemSds[i].toFixed(2) : '-'}</td>
+                <td><strong>${stat.count ? interpretMean(stat.itemMeans[i]) : '-'}</strong></td>
+              </tr>
+            `).join('')}
+            <tr>
+              <td colspan="2" style="font-weight:700;background:#F1F5F9;">เฉลี่ยภาพรวมทุกด้าน</td>
+              <td class="avg">${stat.count ? stat.overallMean.toFixed(2) : '-'}</td>
+              <td style="font-weight:700;">${stat.count ? stat.overallSd.toFixed(2) : '-'}</td>
+              <td class="rnk">${stat.count ? interpretMean(stat.overallMean) : '-'}</td>
+            </tr>
+          </tbody>
+        </table>
+        ${sigBlock}
+      </div>
+    `;
+    return { html, orientation: 'portrait', filename: 'สรุปผลความพึงพอใจ_กีฬาศรีเสาวภาค2569' };
+  }
+
   if (kind === 'school') {
     const schoolName = param;
     const sIdx = SCHOOLS.indexOf(schoolName);
@@ -2330,15 +2801,254 @@ function resetAllData() {
 }
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeSchoolModal();
+  if (e.key === 'Escape') { closeSchoolModal(); closeAdminModal(); }
 });
+
+/* ==================== SURVEY MODULE (3 SEPARATE LINKS + SUMMARY) ==================== */
+let activeSurveyRole = '';
+
+function interpretMean(m) {
+  if (m >= 4.50) return 'มากที่สุด';
+  if (m >= 3.50) return 'มาก';
+  if (m >= 2.50) return 'ปานกลาง';
+  if (m >= 1.50) return 'น้อย';
+  return 'น้อยที่สุด';
+}
+
+function getSurveyUrl(roleKey) {
+  const base = window.location.protocol.startsWith('http')
+    ? (window.location.origin + window.location.pathname)
+    : PUBLIC_SITE_URL;
+  return `${base}?survey=${roleKey}`;
+}
+
+function renderSurveyLinks() {
+  const html = Object.values(SURVEY_ROLES).map(r => {
+    const url = getSurveyUrl(r.key);
+    return `
+      <div class="slink-card">
+        <h4>แบบสอบถามสำหรับ: ${r.title}</h4>
+        <div class="slink-url">${url}</div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" onclick="copyText('${url}', 'ก๊อปปี้ลิงก์สำหรับ${r.short}แล้ว!')">📋 ก๊อปปี้ลิงก์</button>
+          <button type="button" class="btn btn-outline" onclick="openSurveyMode('${r.key}')">เปิดทำแบบสอบถาม</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+  const g1 = document.getElementById('adminSurveyLinksGrid');
+  const g2 = document.getElementById('publicSurveyLinksGrid');
+  if (g1) g1.innerHTML = html;
+  if (g2) g2.innerHTML = html;
+}
+
+async function copyText(text, okMsg) {
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(okMsg || 'ก๊อปปี้ลิงก์เรียบร้อย');
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    showToast(okMsg || 'ก๊อปปี้ลิงก์เรียบร้อย');
+  }
+}
+
+function openSurveyMode(roleKey) {
+  const role = SURVEY_ROLES[roleKey] || SURVEY_ROLES.teacher;
+  activeSurveyRole = role.key;
+  document.body.classList.add('survey-mode');
+  document.getElementById('surveyFormTitle').textContent = `แบบสอบถามความพึงพอใจ (${role.title})`;
+  document.getElementById('surveyFormSub').textContent = `การแข่งขันกีฬานักเรียนกลุ่มโรงเรียนศรีเสาวภาค ประจำปีการศึกษา 2569 • กรุณาเลือกระดับความพึงพอใจ 1–5`;
+  document.getElementById('surveyForm').style.display = 'block';
+  document.getElementById('surveyThanksBox').style.display = 'none';
+
+  const sel = document.getElementById('surveySchoolSelect');
+  if (sel.options.length <= 1) {
+    SCHOOLS.forEach(s => {
+      const o = document.createElement('option');
+      o.value = s; o.textContent = s;
+      sel.appendChild(o);
+    });
+  }
+
+  const labels = ['น้อยที่สุด', 'น้อย', 'ปานกลาง', 'มาก', 'มากที่สุด'];
+  document.getElementById('surveyQuestionsContainer').innerHTML = SURVEY_QUESTIONS.map((q, qi) => `
+    <div class="survey-q">
+      <div class="survey-q-title">${qi + 1}. ${q}</div>
+      <div class="likert-row">
+        ${[5, 4, 3, 2, 1].map(val => `
+          <div class="likert-opt">
+            <input type="radio" name="sq_${qi}" id="sq_${qi}_${val}" value="${val}" ${val === 5 ? 'required' : ''}>
+            <label for="sq_${qi}_${val}"><strong>${val}</strong><span>${labels[val - 1]}</span></label>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function exitSurveyMode() {
+  document.body.classList.remove('survey-mode');
+  if (window.history && window.history.replaceState && window.location.search.includes('survey=')) {
+    window.history.replaceState({}, '', window.location.pathname);
+  }
+  loadSurveySummary(false);
+}
+
+function resetSurveyForm() {
+  document.getElementById('surveyForm').reset();
+  document.getElementById('surveyForm').style.display = 'block';
+  document.getElementById('surveyThanksBox').style.display = 'none';
+}
+
+async function submitSurvey(e) {
+  e.preventDefault();
+  const school = document.getElementById('surveySchoolSelect').value;
+  if (!school) { showToast('กรุณาเลือกโรงเรียนสังกัด'); return; }
+  const scores = [];
+  for (let i = 0; i < SURVEY_QUESTIONS.length; i++) {
+    const checked = document.querySelector(`input[name="sq_${i}"]:checked`);
+    if (!checked) { showToast(`กรุณาประเมินข้อที่ ${i + 1}`); return; }
+    scores.push(parseInt(checked.value, 10));
+  }
+  const comment = document.getElementById('surveyComment').value.trim();
+  const btn = document.getElementById('surveySubmitBtn');
+  btn.disabled = true;
+  btn.textContent = 'กำลังบันทึกแบบสอบถาม...';
+
+  try {
+    const res = await fetch(`${API_BASE}/api/survey`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ role: activeSurveyRole, school, scores, comment })
+    });
+    const j = await res.json();
+    if (res.ok && j.ok) {
+      document.getElementById('surveyForm').style.display = 'none';
+      document.getElementById('surveyThanksBox').style.display = 'block';
+      showToast('บันทึกแบบสอบถามเรียบร้อยแล้ว ขอบคุณครับ!');
+    } else {
+      showToast('เกิดข้อผิดพลาดในการส่งข้อมูล กรุณาลองใหม่');
+    }
+  } catch (err) {
+    showToast('ไม่สามารถเชื่อมต่ออินเทอร์เน็ตได้ กรุณาลองใหม่อีกครั้ง');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'ส่งแบบสอบถามความพึงพอใจ';
+  }
+}
+
+async function loadSurveySummary(showNotify = false) {
+  try {
+    const res = await fetch(`${API_BASE}/api/survey/summary`, { cache: 'no-store' });
+    const j = await res.json();
+    if (res.ok && j.ok) {
+      surveySummaryData = j;
+      renderSurveySummaryUI();
+      if (showNotify) showToast('อัปเดตผลสรุปแบบสอบถามล่าสุดแล้ว');
+    }
+  } catch (e) {
+    if (showNotify) showToast('ไม่สามารถโหลดข้อมูลแบบสอบถามได้');
+  }
+}
+
+function renderSurveySummaryUI() {
+  const d = surveySummaryData || {
+    overall: { count: 0, itemMeans: [0,0,0,0,0,0], itemSds: [0,0,0,0,0,0], overallMean: 0, overallSd: 0 },
+    byRole: { teacher: { count: 0, itemMeans: [0,0,0,0,0,0], itemSds: [0,0,0,0,0,0], overallMean: 0, overallSd: 0 }, student: { count: 0, itemMeans: [0,0,0,0,0,0], itemSds: [0,0,0,0,0,0], overallMean: 0, overallSd: 0 }, parent: { count: 0, itemMeans: [0,0,0,0,0,0], itemSds: [0,0,0,0,0,0], overallMean: 0, overallSd: 0 } },
+    bySchool: {},
+    comments: []
+  };
+
+  document.getElementById('svTotal').textContent = `${d.overall.count} คน`;
+  document.getElementById('svTeacher').textContent = `${d.byRole.teacher.count} คน`;
+  document.getElementById('svStudent').textContent = `${d.byRole.student.count} คน`;
+  document.getElementById('svParent').textContent = `${d.byRole.parent.count} คน`;
+  document.getElementById('badge-survey').textContent = d.overall.count;
+
+  const filter = document.getElementById('surveyRoleFilter').value;
+  const stat = filter === 'overall' ? d.overall : (d.byRole[filter] || d.overall);
+  document.getElementById('svOverallText').textContent = stat.count > 0
+    ? `ค่าเฉลี่ยรวม ${stat.overallMean.toFixed(2)} (S.D. ${stat.overallSd.toFixed(2)}) — ระดับความพึงพอใจ: ${interpretMean(stat.overallMean)} (จากผู้ตอบ ${stat.count} คน)`
+    : 'ยังไม่มีผู้ตอบแบบสอบถามในกลุ่มนี้';
+
+  document.getElementById('svItemsBody').innerHTML = SURVEY_QUESTIONS.map((q, i) => `
+    <tr>
+      <td class="num">${i + 1}</td>
+      <td class="left" style="font-weight:500;">${q}</td>
+      <td class="avg-cell num">${stat.count ? stat.itemMeans[i].toFixed(2) : '-'}</td>
+      <td class="num">${stat.count ? stat.itemSds[i].toFixed(2) : '-'}</td>
+      <td><strong>${stat.count ? interpretMean(stat.itemMeans[i]) : '-'}</strong></td>
+    </tr>
+  `).join('') + `
+    <tr>
+      <td colspan="2" style="font-weight:800;background:var(--surface-2);">ค่าเฉลี่ยรวมทุกด้าน</td>
+      <td class="avg-cell num">${stat.count ? stat.overallMean.toFixed(2) : '-'}</td>
+      <td class="num" style="font-weight:700;">${stat.count ? stat.overallSd.toFixed(2) : '-'}</td>
+      <td class="rank-cell">${stat.count ? interpretMean(stat.overallMean) : '-'}</td>
+    </tr>
+  `;
+
+  document.getElementById('svSchoolBody').innerHTML = SCHOOLS.map(sc => {
+    const row = d.bySchool[sc] || { teacher: 0, student: 0, parent: 0, total: 0 };
+    return `<tr>
+      <td class="left">${sc}</td>
+      <td class="num">${row.teacher}</td>
+      <td class="num">${row.student}</td>
+      <td class="num">${row.parent}</td>
+      <td class="num" style="font-weight:800;">${row.total}</td>
+    </tr>`;
+  }).join('');
+
+  const cList = document.getElementById('svCommentsList');
+  const filteredComments = filter === 'overall' ? d.comments : d.comments.filter(c => c.role === filter);
+  if (!filteredComments.length) {
+    cList.innerHTML = `<div style="padding:14px;color:var(--text-subtle);background:var(--surface-2);border-radius:10px;text-align:center;">ยังไม่มีข้อเสนอแนะเพิ่มเติม</div>`;
+  } else {
+    cList.innerHTML = filteredComments.map(c => `
+      <div class="comment-item">
+        <div class="comment-meta">${(SURVEY_ROLES[c.role] || {}).short || c.role} • ${c.school}</div>
+        <div>${escapeAttr(c.comment)}</div>
+      </div>
+    `).join('');
+  }
+}
+
+async function resetSurveyData() {
+  if (!isAdmin) return;
+  if (!confirm('ยืนยันล้างข้อมูลแบบสอบถามความพึงพอใจทั้งหมดหรือไม่?')) return;
+  try {
+    const res = await fetch(`${API_BASE}/api/survey/reset`, {
+      method: 'DELETE',
+      headers: { 'X-Admin-Pass': adminPass }
+    });
+    if (res.ok) {
+      showToast('ล้างข้อมูลแบบสอบถามทั้งหมดแล้ว');
+      loadSurveySummary(false);
+    }
+  } catch (e) {
+    showToast('ไม่สามารถล้างข้อมูลได้');
+  }
+}
+
+function renderAllViews() {
+  renderJudgeTable('parade');
+  renderJudgeTable('cheer');
+  renderAthletics();
+  renderTeamSports();
+  refreshSummaries();
+}
 
 function escapeAttr(str) {
   return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 }
 
 async function initAll() {
-  // Recover from IndexedDB if localStorage was empty (Chrome file:// safeguard)
   if (!localStorage.getItem(STORAGE_KEY)) {
     const idbData = await loadFromIDB();
     if (idbData) {
@@ -2359,11 +3069,28 @@ async function initAll() {
   applyTheme(savedTheme);
   const savedFont = localStorage.getItem(FONT_KEY) || 'cute';
   applyFont(savedFont);
-  renderJudgeTable('parade');
-  renderJudgeTable('cheer');
-  renderAthletics();
-  renderTeamSports();
-  refreshSummaries();
+
+  renderSurveyLinks();
+  updateAdminUI();
+
+  // Check URL ?survey=teacher|student|parent
+  const params = new URLSearchParams(window.location.search);
+  const surveyParam = params.get('survey');
+  if (surveyParam && SURVEY_ROLES[surveyParam]) {
+    openSurveyMode(surveyParam);
+  }
+
+  // Load live cloud data + survey summary
+  await syncFromCloud(false);
+  await loadSurveySummary(false);
+
+  // Auto-refresh public viewers every 30s
+  setInterval(() => {
+    if (!isAdmin && !document.body.classList.contains('survey-mode')) {
+      syncFromCloud(false);
+      loadSurveySummary(false);
+    }
+  }, 30000);
 }
 
 initAll();
