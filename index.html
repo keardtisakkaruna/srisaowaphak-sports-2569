@@ -707,10 +707,47 @@
     word-break: break-all;
   }
 
-  /* DEDICATED MOBILE SURVEY VIEW */
+  /* DEDICATED MOBILE SURVEY VIEW (3 ROLE COLOR THEMES) */
   #surveyPageView { display: none; max-width: 760px; margin: 24px auto; padding: 0 14px; }
   body.survey-mode .nav-shell, body.survey-mode main.container { display: none !important; }
   body.survey-mode #surveyPageView { display: block !important; }
+  #surveyPageView {
+    --sv-color: #0369A1;
+    --sv-soft: #E0F2FE;
+    --sv-border: #7DD3FC;
+  }
+  #surveyPageView.role-teacher {
+    --sv-color: #0369A1;
+    --sv-soft: #E0F2FE;
+    --sv-border: #38BDF8;
+  }
+  #surveyPageView.role-student {
+    --sv-color: #C2410C;
+    --sv-soft: #FFEDD5;
+    --sv-border: #FB923C;
+  }
+  #surveyPageView.role-parent {
+    --sv-color: #047857;
+    --sv-soft: #D1FAE5;
+    --sv-border: #34D399;
+  }
+  #surveyPageView .card {
+    border-top: 6px solid var(--sv-color);
+  }
+  .sv-role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--sv-soft);
+    color: var(--sv-color);
+    border: 1.5px solid var(--sv-border);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
   .survey-q {
     background: var(--surface-2);
     border: 1.5px solid var(--border);
@@ -745,11 +782,15 @@
   }
   .likert-opt label strong { font-size: 18px; color: var(--text); line-height: 1.1; }
   .likert-opt input:checked + label {
-    background: var(--brand);
-    border-color: var(--brand);
+    background: var(--sv-color);
+    border-color: var(--sv-color);
     color: #FFFFFF;
   }
-  .likert-opt input:checked + label strong { color: #FDE047; }
+  .likert-opt input:checked + label strong { color: #FEF08A; }
+  #surveySubmitBtn {
+    background: var(--sv-color);
+    color: #FFFFFF;
+  }
 
   .comment-list { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; }
   .comment-item {
@@ -954,28 +995,23 @@
 </nav>
 
 <!-- DEDICATED SURVEY FORM PAGE (?survey=teacher|student|parent) -->
-<div id="surveyPageView">
+<div id="surveyPageView" class="role-teacher">
   <div class="card">
     <div class="card-header">
       <div>
+        <div class="sv-role-badge" id="surveyRoleBadge">👨‍🏫 สำหรับข้าราชการครูและบุคลากรทางการศึกษา</div>
         <h2 id="surveyFormTitle">แบบสอบถามความพึงพอใจ การจัดกีฬาสีกลุ่มโรงเรียนศรีเสาวภาค 2569</h2>
-        <div class="hint" id="surveyFormSub">กลุ่มผู้ตอบแบบสอบถาม: ...</div>
+        <div class="hint" id="surveyFormSub">กรุณาแตะเลือกระดับความพึงพอใจ 1–5 ในแต่ละข้อ แล้วกดส่งแบบสอบถามได้เลย</div>
       </div>
       <button type="button" class="btn btn-outline" onclick="exitSurveyMode()">ดูผลการแข่งขันสด</button>
     </div>
     <form id="surveyForm" onsubmit="submitSurvey(event)">
-      <div style="margin-bottom:16px;">
-        <label for="surveySchoolSelect" style="display:block;font-weight:700;margin-bottom:6px;">เลือกโรงเรียนสังกัด *</label>
-        <select id="surveySchoolSelect" required>
-          <option value="">-- กรุณาเลือกโรงเรียน --</option>
-        </select>
-      </div>
       <div id="surveyQuestionsContainer"></div>
       <div style="margin-bottom:16px;">
         <label for="surveyComment" style="display:block;font-weight:700;margin-bottom:6px;">ข้อเสนอแนะเพิ่มเติม (ไม่บังคับ)</label>
         <input type="text" id="surveyComment" placeholder="พิมพ์ข้อเสนอแนะหรือความประทับใจ...">
       </div>
-      <button type="submit" class="btn btn-success" id="surveySubmitBtn" style="width:100%;justify-content:center;font-size:16px;min-height:50px;">ส่งแบบสอบถามความพึงพอใจ</button>
+      <button type="submit" class="btn" id="surveySubmitBtn" style="width:100%;justify-content:center;font-size:16px;min-height:50px;">ส่งแบบสอบถามความพึงพอใจ</button>
     </form>
     <div id="surveyThanksBox" style="display:none;text-align:center;padding:28px 16px;">
       <div style="font-size:48px;margin-bottom:8px;">🎉</div>
@@ -1269,22 +1305,6 @@
         </table>
       </div>
 
-      <h3 style="font-size:17px;margin-bottom:10px;">จำนวนผู้ตอบแบบสอบถาม จำแนกตามโรงเรียน (8 โรงเรียน)</h3>
-      <div class="table-wrap" style="margin-bottom:18px;">
-        <table>
-          <thead>
-            <tr>
-              <th>โรงเรียน</th>
-              <th style="width:130px;">ครู/บุคลากรฯ</th>
-              <th style="width:110px;">นักเรียน</th>
-              <th style="width:110px;">ผู้ปกครอง</th>
-              <th style="width:110px;">รวม (คน)</th>
-            </tr>
-          </thead>
-          <tbody id="svSchoolBody"></tbody>
-        </table>
-      </div>
-
       <h3 style="font-size:17px;margin-bottom:10px;">ข้อเสนอแนะเพิ่มเติมจากผู้ตอบแบบสอบถาม</h3>
       <div class="comment-list" id="svCommentsList"></div>
     </div>
@@ -1361,9 +1381,9 @@ let cloudSaveTimer = null;
 let surveySummaryData = null;
 
 const SURVEY_ROLES = {
-  teacher: { key: 'teacher', title: 'ข้าราชการครูและบุคลากรทางการศึกษา', short: 'ครูและบุคลากรฯ' },
-  student: { key: 'student', title: 'นักเรียน', short: 'นักเรียน' },
-  parent: { key: 'parent', title: 'ผู้ปกครอง', short: 'ผู้ปกครอง' }
+  teacher: { key: 'teacher', icon: '👨‍🏫', color: '#0369A1', soft: '#E0F2FE', title: 'ข้าราชการครูและบุคลากรทางการศึกษา', short: 'ครูและบุคลากรฯ' },
+  student: { key: 'student', icon: '🎒', color: '#C2410C', soft: '#FFEDD5', title: 'นักเรียน', short: 'นักเรียน' },
+  parent: { key: 'parent', icon: '👨‍👩‍👧', color: '#047857', soft: '#D1FAE5', title: 'ผู้ปกครอง', short: 'ผู้ปกครอง' }
 };
 
 const SURVEY_QUESTIONS = [
@@ -2826,11 +2846,11 @@ function renderSurveyLinks() {
   const html = Object.values(SURVEY_ROLES).map(r => {
     const url = getSurveyUrl(r.key);
     return `
-      <div class="slink-card">
-        <h4>แบบสอบถามสำหรับ: ${r.title}</h4>
+      <div class="slink-card" style="border-top:5px solid ${r.color};">
+        <h4 style="color:${r.color};">${r.icon} ${r.title}</h4>
         <div class="slink-url">${url}</div>
         <div class="btn-group">
-          <button type="button" class="btn btn-primary" onclick="copyText('${url}', 'ก๊อปปี้ลิงก์สำหรับ${r.short}แล้ว!')">📋 ก๊อปปี้ลิงก์</button>
+          <button type="button" class="btn" style="background:${r.color};color:#fff;" onclick="copyText('${url}', 'ก๊อปปี้ลิงก์สำหรับ${r.short}แล้ว!')">📋 ก๊อปปี้ลิงก์</button>
           <button type="button" class="btn btn-outline" onclick="openSurveyMode('${r.key}')">เปิดทำแบบสอบถาม</button>
         </div>
       </div>
@@ -2860,20 +2880,14 @@ async function copyText(text, okMsg) {
 function openSurveyMode(roleKey) {
   const role = SURVEY_ROLES[roleKey] || SURVEY_ROLES.teacher;
   activeSurveyRole = role.key;
+  const view = document.getElementById('surveyPageView');
+  view.className = `role-${role.key}`;
   document.body.classList.add('survey-mode');
+  document.getElementById('surveyRoleBadge').textContent = `${role.icon} สำหรับ${role.title}`;
   document.getElementById('surveyFormTitle').textContent = `แบบสอบถามความพึงพอใจ (${role.title})`;
-  document.getElementById('surveyFormSub').textContent = `การแข่งขันกีฬานักเรียนกลุ่มโรงเรียนศรีเสาวภาค ประจำปีการศึกษา 2569 • กรุณาเลือกระดับความพึงพอใจ 1–5`;
+  document.getElementById('surveyFormSub').textContent = `การแข่งขันกีฬานักเรียนกลุ่มโรงเรียนศรีเสาวภาค 2569 • แตะเลือกระดับความพึงพอใจ 1–5 ได้เลย ไม่ต้องกรอกชื่อหรือโรงเรียน`;
   document.getElementById('surveyForm').style.display = 'block';
   document.getElementById('surveyThanksBox').style.display = 'none';
-
-  const sel = document.getElementById('surveySchoolSelect');
-  if (sel.options.length <= 1) {
-    SCHOOLS.forEach(s => {
-      const o = document.createElement('option');
-      o.value = s; o.textContent = s;
-      sel.appendChild(o);
-    });
-  }
 
   const labels = ['น้อยที่สุด', 'น้อย', 'ปานกลาง', 'มาก', 'มากที่สุด'];
   document.getElementById('surveyQuestionsContainer').innerHTML = SURVEY_QUESTIONS.map((q, qi) => `
@@ -2908,8 +2922,7 @@ function resetSurveyForm() {
 
 async function submitSurvey(e) {
   e.preventDefault();
-  const school = document.getElementById('surveySchoolSelect').value;
-  if (!school) { showToast('กรุณาเลือกโรงเรียนสังกัด'); return; }
+  const school = 'กลุ่มโรงเรียนศรีเสาวภาค';
   const scores = [];
   for (let i = 0; i < SURVEY_QUESTIONS.length; i++) {
     const checked = document.querySelector(`input[name="sq_${i}"]:checked`);
@@ -2994,28 +3007,18 @@ function renderSurveySummaryUI() {
     </tr>
   `;
 
-  document.getElementById('svSchoolBody').innerHTML = SCHOOLS.map(sc => {
-    const row = d.bySchool[sc] || { teacher: 0, student: 0, parent: 0, total: 0 };
-    return `<tr>
-      <td class="left">${sc}</td>
-      <td class="num">${row.teacher}</td>
-      <td class="num">${row.student}</td>
-      <td class="num">${row.parent}</td>
-      <td class="num" style="font-weight:800;">${row.total}</td>
-    </tr>`;
-  }).join('');
-
   const cList = document.getElementById('svCommentsList');
   const filteredComments = filter === 'overall' ? d.comments : d.comments.filter(c => c.role === filter);
   if (!filteredComments.length) {
     cList.innerHTML = `<div style="padding:14px;color:var(--text-subtle);background:var(--surface-2);border-radius:10px;text-align:center;">ยังไม่มีข้อเสนอแนะเพิ่มเติม</div>`;
   } else {
-    cList.innerHTML = filteredComments.map(c => `
-      <div class="comment-item">
-        <div class="comment-meta">${(SURVEY_ROLES[c.role] || {}).short || c.role} • ${c.school}</div>
+    cList.innerHTML = filteredComments.map(c => {
+      const rObj = SURVEY_ROLES[c.role] || { icon: '', short: c.role, color: 'var(--text-muted)' };
+      return `<div class="comment-item" style="border-left:4px solid ${rObj.color};">
+        <div class="comment-meta" style="color:${rObj.color};">${rObj.icon} ${rObj.short}</div>
         <div>${escapeAttr(c.comment)}</div>
-      </div>
-    `).join('');
+      </div>`;
+    }).join('');
   }
 }
 
