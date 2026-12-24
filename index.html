@@ -1317,10 +1317,10 @@
       ภาพรวมเหรียญ
     </button>
     <button type="button" class="tab-btn" role="tab" id="t-parade" tabindex="-1" aria-selected="false" aria-controls="tab-parade" onclick="switchTab('parade', this)">
-      ขบวนพาเหรด <span class="tab-badge">8 กรรมการ</span>
+      ขบวนพาเหรด <span class="tab-badge">ใบที่ 1–10</span>
     </button>
     <button type="button" class="tab-btn" role="tab" id="t-cheer" tabindex="-1" aria-selected="false" aria-controls="tab-cheer" onclick="switchTab('cheer', this)">
-      กองเชียร์ <span class="tab-badge">8 กรรมการ</span>
+      กองเชียร์ <span class="tab-badge">ใบที่ 1–10</span>
     </button>
     <button type="button" class="tab-btn" role="tab" id="t-athletics" tabindex="-1" aria-selected="false" aria-controls="tab-athletics" onclick="switchTab('athletics', this)">
       กรีฑา <span class="tab-badge num" id="badge-ath">0/8</span>
@@ -1477,7 +1477,7 @@
       <div class="card-header">
         <div>
           <h2>รวมคะแนนการประกวดขบวนพาเหรด (เต็ม 100 คะแนน)</h2>
-          <div class="hint">ตอนพิมพ์หรือส่งออกรูปภาพ ระบบจะแสดงเป็น <strong>"กรรมการคนที่ 1 – 8"</strong> โดยไม่แสดงชื่อ ผอ. เพื่อความเหมาะสม</div>
+          <div class="hint">กรอกคะแนนตามหมายเลข <strong>ใบที่ 1 – 10</strong> (ไม่ระบุชื่อกรรมการ • ใบที่ 9–10 เผื่อสำรอง • หารเฉลี่ยตามจำนวนใบที่กรอกจริงอัตโนมัติ)</div>
         </div>
         <div class="btn-group">
           <button type="button" class="btn btn-png" onclick="exportReportPNG('parade')">บันทึกรูปภาพ (.PNG)</button>
@@ -1497,7 +1497,7 @@
       <div class="card-header">
         <div>
           <h2>รวมคะแนนการประกวดกองเชียร์ (เพลงบังคับ 50 + ตลอดวัน 50 = 100 คะแนน)</h2>
-          <div class="hint">ตอนพิมพ์หรือส่งออกรูปภาพ ระบบจะแสดงเป็น <strong>"กรรมการคนที่ 1 – 8"</strong> โดยไม่แสดงชื่อ ผอ. เพื่อความเหมาะสม</div>
+          <div class="hint">กรอกคะแนนตามหมายเลข <strong>ใบที่ 1 – 10</strong> (ไม่ระบุชื่อกรรมการ • ใบที่ 9–10 เผื่อสำรอง • หารเฉลี่ยตามจำนวนใบที่กรอกจริงอัตโนมัติ)</div>
         </div>
         <div class="btn-group">
           <button type="button" class="btn btn-png" onclick="exportReportPNG('cheer')">บันทึกรูปภาพ (.PNG)</button>
@@ -1706,7 +1706,7 @@
     </div>
     <div class="modal-body" id="schoolModalBody"></div>
     <div class="modal-foot">
-      <span class="hint">ตอนส่งออกรูปภาพ/พิมพ์ จะแสดงเป็น "กรรมการคนที่ 1–8" (ไม่ระบุชื่อ ผอ.)</span>
+      <span class="hint">แสดงคะแนนตามหมายเลขใบให้คะแนน (ใบที่ 1–10) โดยไม่ระบุชื่อกรรมการ เพื่อความโปร่งใส</span>
       <div class="btn-group">
         <button type="button" class="btn btn-png" id="schoolPngBtn">บันทึกรูปภาพ (.PNG)</button>
         <button type="button" class="btn btn-primary" id="schoolPrintBtn">พิมพ์ / PDF (A4)</button>
@@ -1771,16 +1771,29 @@ const SCHOOLS = [
   'โรงเรียนวัดหนองตะเฆ่'
 ];
 
-const DIRECTORS = [
-  { id: 0, anon: 'กรรมการ<br>คนที่ 1', anonPlain: 'กรรมการคนที่ 1', short: 'ผอ. 1<br>นายอำนาจ<br>(วัดราษฎร์ฯ)' },
-  { id: 1, anon: 'กรรมการ<br>คนที่ 2', anonPlain: 'กรรมการคนที่ 2', short: 'ผอ. 2<br>น.ส.วรนิษฐา<br>(อนุบาลฯ)' },
-  { id: 2, anon: 'กรรมการ<br>คนที่ 3', anonPlain: 'กรรมการคนที่ 3', short: 'ผอ. 3<br>น.ส.กันตนา<br>(วัดหนองตะเฆ่)' },
-  { id: 3, anon: 'กรรมการ<br>คนที่ 4', anonPlain: 'กรรมการคนที่ 4', short: 'ผอ. 4<br>น.ส.สุวรรณี<br>(วัดลำบัว)' },
-  { id: 4, anon: 'กรรมการ<br>คนที่ 5', anonPlain: 'กรรมการคนที่ 5', short: 'ผอ. 5<br>นายบุญส่ง<br>(บ้านคลองห้าฯ)' },
-  { id: 5, anon: 'กรรมการ<br>คนที่ 6', anonPlain: 'กรรมการคนที่ 6', short: 'ผอ. 6<br>น.ส.จินตนา<br>(วัดหนองโรง)' },
-  { id: 6, anon: 'กรรมการ<br>คนที่ 7', anonPlain: 'กรรมการคนที่ 7', short: 'ผอ. 7<br>นายณพัชรกรณ์<br>(วัดคลองห้า)' },
-  { id: 7, anon: 'กรรมการ<br>คนที่ 8', anonPlain: 'กรรมการคนที่ 8', short: 'ผอ. 8<br>น.ส.เสาวรส<br>(วัดกุ่มหักฯ)' }
-];
+// Blind scoring sheets: ใบที่ 1–8 (หลัก) + ใบที่ 9–10 (เผื่อสำรอง) — ไม่ระบุชื่อกรรมการ
+const DIRECTORS = Array.from({ length: 10 }, (_, i) => ({
+  id: i,
+  anon: `ใบที่ ${i + 1}`,
+  anonPlain: `ใบที่ ${i + 1}`,
+  short: i >= 8 ? `ใบที่ ${i + 1}<br><span style="font-size:0.75em;opacity:0.8;">(สำรอง)</span>` : `ใบที่ ${i + 1}`
+}));
+
+function getVisibleJudgeIndices(matrix) {
+  let maxCol = 7; // Default show ใบที่ 1–8
+  if (Array.isArray(matrix)) {
+    for (let r = 0; r < matrix.length; r++) {
+      const row = matrix[r];
+      if (!Array.isArray(row)) continue;
+      for (let c = 8; c < DIRECTORS.length; c++) {
+        if (row[c] !== '' && row[c] !== null && row[c] !== undefined) {
+          if (c > maxCol) maxCol = c;
+        }
+      }
+    }
+  }
+  return Array.from({ length: maxCol + 1 }, (_, i) => i);
+}
 
 const ATHLETICS_EVENTS = [
   { id: 'run6m', title: 'วิ่งทางตรง 60 เมตร ชาย (อายุไม่เกิน 6 ปี)', statPlaceholder: 'เวลา (วินาที)' },
@@ -1898,8 +1911,8 @@ function interpretMean(m) {
 }
 
 function createDefaultState() {
-  const parade = SCHOOLS.map(() => Array(8).fill(''));
-  const cheer = SCHOOLS.map(() => Array(8).fill(''));
+  const parade = SCHOOLS.map(() => Array(DIRECTORS.length).fill(''));
+  const cheer = SCHOOLS.map(() => Array(DIRECTORS.length).fill(''));
   const athletics = {};
   ATHLETICS_EVENTS.forEach(ev => {
     athletics[ev.id] = [
@@ -1923,7 +1936,7 @@ function sanitizeState(raw) {
 
   const sanitizeMatrix = mat => SCHOOLS.map((_, rIdx) => {
     const row = Array.isArray(mat) && Array.isArray(mat[rIdx]) ? mat[rIdx] : [];
-    return Array.from({ length: 8 }, (__, cIdx) => {
+    return Array.from({ length: DIRECTORS.length }, (__, cIdx) => {
       const v = row[cIdx];
       if (v === '' || v === null || v === undefined) return '';
       const n = parseFloat(v);
@@ -2429,8 +2442,8 @@ function formatTiedScoreSummary(winners) {
   if (!winners.length) return '—';
   const counts = [...new Set(winners.map(w => w.count))];
   const cntTxt = counts.length === 1
-    ? `จาก ${counts[0]} กรรมการ`
-    : winners.map(w => `${w.school.replace('โรงเรียน', '')}: ${w.count}`).join(', ') + ' กรรมการ';
+    ? `จาก ${counts[0]} ใบ`
+    : winners.map(w => `${w.school.replace('โรงเรียน', '')}: ${w.count}`).join(', ') + ' ใบ';
   return `เฉลี่ย ${winners[0].avg.toFixed(2)} คะแนน (${cntTxt})`;
 }
 
@@ -2438,26 +2451,29 @@ function renderJudgeTable(type) {
   const typeLabel = type === 'parade' ? 'ขบวนพาเหรด' : 'กองเชียร์';
   const tbl = document.getElementById(type + 'Table');
   const matrix = state[type];
+  const visibleCols = isAdmin ? DIRECTORS.map(d => d.id) : getVisibleJudgeIndices(matrix);
+  const colCount = visibleCols.length;
   const judgeGroupHeader = isAdmin
-    ? '<span class="admin-judge-only">คะแนนจากคณะกรรมการตัดสิน (ผอ. ทั้ง 8 ท่าน • เต็มคนละ 100 คะแนน)</span><span class="print-anon-only">คะแนนจากคณะกรรมการตัดสิน (8 ท่าน • เต็มคนละ 100 คะแนน)</span>'
-    : 'คะแนนจากคณะกรรมการตัดสิน (8 ท่าน • เต็มคนละ 100 คะแนน)';
-  const cntHeader = isAdmin
-    ? '<span class="admin-judge-only">จำนวน<br>ผอ.</span><span class="print-anon-only">จำนวน<br>กรรมการ</span>'
-    : 'จำนวน<br>กรรมการ';
+    ? `คะแนนจากใบให้คะแนนคณะกรรมการ (ใบที่ 1–${colCount} • ใบที่ 9–10 เผื่อสำรอง • เต็มใบละ 100 คะแนน)`
+    : `คะแนนจากใบให้คะแนนคณะกรรมการ (ใบที่ 1–${colCount} • เต็มใบละ 100 คะแนน)`;
+  const cntHeader = 'จำนวน<br>ใบ';
 
   let html = `
     <thead>
       <tr>
         <th rowspan="2" style="width:46px;">ที่</th>
-        <th rowspan="2" style="min-width:175px;">โรงเรียน (ลำดับขบวน)</th>
-        <th colspan="8">${judgeGroupHeader}</th>
-        <th rowspan="2" style="width:76px;">รวม</th>
-        <th rowspan="2" style="width:66px;">${cntHeader}</th>
-        <th rowspan="2" style="width:86px;">เฉลี่ย</th>
-        <th rowspan="2" style="width:64px;">ลำดับ</th>
+        <th rowspan="2" style="min-width:170px;">โรงเรียน</th>
+        <th colspan="${colCount}">${judgeGroupHeader}</th>
+        <th rowspan="2" style="width:74px;">รวม</th>
+        <th rowspan="2" style="width:62px;">${cntHeader}</th>
+        <th rowspan="2" style="width:84px;">เฉลี่ย</th>
+        <th rowspan="2" style="width:62px;">ลำดับ</th>
       </tr>
       <tr>
-        ${DIRECTORS.map(d => `<th class="sub-th">${isAdmin ? `<span class="admin-judge-only">${d.short}</span><span class="print-anon-only">${d.anon}</span>` : d.anon}</th>`).join('')}
+        ${visibleCols.map(cIdx => {
+          const d = DIRECTORS[cIdx];
+          return `<th class="sub-th">${isAdmin ? d.short : d.anon}</th>`;
+        }).join('')}
       </tr>
     </thead>
     <tbody>
@@ -2466,7 +2482,8 @@ function renderJudgeTable(type) {
     html += `<tr>
       <td class="num">${sIdx + 1}</td>
       <td class="left">${escapeHtml(sc)}</td>
-      ${DIRECTORS.map((d, dIdx) => {
+      ${visibleCols.map(dIdx => {
+        const d = DIRECTORS[dIdx];
         const val = matrix[sIdx][dIdx];
         if (!isAdmin) {
           const disp = formatJudgeScore(val);
@@ -2475,7 +2492,7 @@ function renderJudgeTable(type) {
         return `<td class="score-cell">
           <input type="number" class="score-in" min="0" max="100" step="0.5"
             id="${type}-in-${sIdx}-${dIdx}"
-            aria-label="คะแนน${typeLabel} ${sc} จาก ${d.anonPlain}"
+            aria-label="คะแนน${typeLabel} ${sc} ${d.anonPlain}"
             value="${escapeHtml(val)}"
             onkeydown="handleScoreKey(event, '${type}', ${sIdx}, ${dIdx})"
             oninput="updateJudgeScore('${type}', ${sIdx}, ${dIdx}, this)"
@@ -2497,7 +2514,7 @@ function handleScoreKey(e, type, sIdx, dIdx) {
   if (e.key === 'Enter') {
     e.preventDefault();
     const nextRow = (sIdx + 1) < SCHOOLS.length ? sIdx + 1 : 0;
-    const nextCol = (sIdx + 1) < SCHOOLS.length ? dIdx : (dIdx + 1) % 8;
+    const nextCol = (sIdx + 1) < SCHOOLS.length ? dIdx : (dIdx + 1) % DIRECTORS.length;
     const nextEl = document.getElementById(`${type}-in-${nextRow}-${nextCol}`);
     if (nextEl) { nextEl.focus(); nextEl.select(); }
   }
@@ -3132,6 +3149,7 @@ function buildPrintSheetConfig(kind, param) {
     const cls = isCheer ? 'purple' : '';
     const podiumTitles = ['รางวัลชนะเลิศ (อันดับที่ 1)', 'รองชนะเลิศ อันดับ 1 (อันดับที่ 2)', 'รองชนะเลิศ อันดับ 2 (อันดับที่ 3)'];
 
+    const visCols = getVisibleJudgeIndices(matrix);
     const html = `
       <div class="p3x-sheet">
         <div class="p3x-header ${cls}">
@@ -3141,16 +3159,16 @@ function buildPrintSheetConfig(kind, param) {
         <table class="p3x-table ${cls}">
           <thead>
             <tr>
-              <th rowspan="2" style="width:36px;">ที่</th>
-              <th rowspan="2" style="width:175px;">โรงเรียน</th>
-              <th colspan="8">คะแนนจากคณะกรรมการตัดสิน (เต็มคนละ 100 คะแนน)</th>
-              <th rowspan="2" style="width:62px;">รวม</th>
-              <th rowspan="2" style="width:52px;">จำนวน<br>กรรมการ</th>
-              <th rowspan="2" style="width:68px;">เฉลี่ย</th>
-              <th rowspan="2" style="width:50px;">ลำดับ</th>
+              <th rowspan="2" style="width:34px;">ที่</th>
+              <th rowspan="2" style="width:160px;">โรงเรียน</th>
+              <th colspan="${visCols.length}">คะแนนจากใบให้คะแนนคณะกรรมการ (ใบที่ 1–${visCols.length} • เต็มใบละ 100 คะแนน)</th>
+              <th rowspan="2" style="width:58px;">รวม</th>
+              <th rowspan="2" style="width:48px;">จำนวน<br>ใบ</th>
+              <th rowspan="2" style="width:64px;">เฉลี่ย</th>
+              <th rowspan="2" style="width:48px;">ลำดับ</th>
             </tr>
             <tr>
-              ${DIRECTORS.map(d => `<th class="sub">${d.anon}</th>`).join('')}
+              ${visCols.map(cIdx => `<th class="sub">${DIRECTORS[cIdx].anon}</th>`).join('')}
             </tr>
           </thead>
           <tbody>
@@ -3159,7 +3177,7 @@ function buildPrintSheetConfig(kind, param) {
               return `<tr>
                 <td>${sIdx + 1}</td>
                 <td class="left">${escapeHtml(sc)}</td>
-                ${DIRECTORS.map((_, dIdx) => `<td>${formatJudgeScore(matrix[sIdx][dIdx])}</td>`).join('')}
+                ${visCols.map(dIdx => `<td>${formatJudgeScore(matrix[sIdx][dIdx])}</td>`).join('')}
                 <td>${r.sum !== null ? r.sum.toFixed(2) : '-'}</td>
                 <td>${r.count > 0 ? r.count : '-'}</td>
                 <td class="avg">${r.avg !== null ? r.avg.toFixed(2) : '-'}</td>
@@ -3396,21 +3414,24 @@ function buildPrintSheetConfig(kind, param) {
     const schoolRecs = records.filter(r => r.school === schoolName);
     const pRow = paradeRes.rows[sIdx];
     const cRow = cheerRes.rows[sIdx];
-    const makeJudgeTbl = (lbl, rowArr, rObj, cls) => `
+    const makeJudgeTbl = (lbl, mat, rowArr, rObj, cls) => {
+      const visCols = getVisibleJudgeIndices(mat);
+      return `
       <h3 class="p3x-sec-title">${lbl} — ${rObj.avg !== null ? `เฉลี่ย ${rObj.avg.toFixed(2)} คะแนน (ลำดับที่ ${rObj.rank})` : 'ยังไม่มีคะแนน'}</h3>
       <table class="p3x-table ${cls}">
-        <thead><tr>${DIRECTORS.map(d => `<th class="sub">${d.anon}</th>`).join('')}</tr></thead>
-        <tbody><tr>${DIRECTORS.map((_, i) => `<td>${formatJudgeScore(rowArr[i])}</td>`).join('')}</tr></tbody>
+        <thead><tr>${visCols.map(i => `<th class="sub">${DIRECTORS[i].anon}</th>`).join('')}</tr></thead>
+        <tbody><tr>${visCols.map(i => `<td>${formatJudgeScore(rowArr[i])}</td>`).join('')}</tr></tbody>
       </table>
     `;
+    };
     const html = `
       <div class="p3x-sheet">
         <div class="p3x-header">
           <h1>สรุปคะแนนและรางวัล — ${escapeHtml(schoolName)}</h1>
           <p>${sub}</p>
         </div>
-        ${makeJudgeTbl('คะแนนการประกวดขบวนพาเหรด', state.parade[sIdx], pRow, '')}
-        ${makeJudgeTbl('คะแนนการประกวดกองเชียร์', state.cheer[sIdx], cRow, 'purple')}
+        ${makeJudgeTbl('คะแนนการประกวดขบวนพาเหรด', state.parade, state.parade[sIdx], pRow, '')}
+        ${makeJudgeTbl('คะแนนการประกวดกองเชียร์', state.cheer, state.cheer[sIdx], cRow, 'purple')}
         <h3 class="p3x-sec-title">รายการรางวัลที่ได้รับทั้งหมด (${schoolRecs.length} รายการ)</h3>
         <table class="p3x-table">
           <thead><tr><th style="width:45px;">ที่</th><th>รายการแข่งขัน / กิจกรรม</th><th style="width:155px;">ระดับรางวัล</th><th style="width:130px;">คะแนน / สถิติ</th></tr></thead>
@@ -3549,13 +3570,14 @@ function openSchoolModal(schoolName) {
   document.getElementById('schoolPrintBtn').onclick = () => { closeModal('schoolModal'); printReportA4('school', schoolName); };
   document.getElementById('schoolExportBtn').onclick = () => exportSchoolCSV(schoolName);
 
-  const renderJudgeStrip = (label, matrixRow, resRow) => {
-    const avgTxt = resRow.avg !== null ? `${resRow.avg.toFixed(2)} คะแนน (เฉลี่ยจาก ${resRow.count} กรรมการ • ลำดับที่ ${resRow.rank})` : 'ยังไม่มีคะแนน';
+  const renderJudgeStrip = (label, mat, matrixRow, resRow) => {
+    const visCols = getVisibleJudgeIndices(mat);
+    const avgTxt = resRow.avg !== null ? `${resRow.avg.toFixed(2)} คะแนน (เฉลี่ยจาก ${resRow.count} ใบ • ลำดับที่ ${resRow.rank})` : 'ยังไม่มีคะแนน';
     return `
       <div>
         <div class="modal-sec-title">${label} — <span class="num" style="color:var(--accent);">${avgTxt}</span></div>
         <div class="judge-mini-grid">
-          ${DIRECTORS.map((d, idx) => `<div class="jm-cell"><div class="jm-name">${d.anon}</div><div class="jm-score num">${formatJudgeScore(matrixRow[idx])}</div></div>`).join('')}
+          ${visCols.map(idx => `<div class="jm-cell"><div class="jm-name">${DIRECTORS[idx].anon}</div><div class="jm-score num">${formatJudgeScore(matrixRow[idx])}</div></div>`).join('')}
         </div>
       </div>
     `;
@@ -3591,8 +3613,8 @@ function openSchoolModal(schoolName) {
       <div class="m-stat"><div class="ms-lbl">รองฯ อันดับ 2 (ทองแดง)</div><div class="ms-val num" style="color:var(--bronze);">${b}</div></div>
       <div class="m-stat"><div class="ms-lbl">รวมรางวัลทั้งหมด</div><div class="ms-val num">${g + s + b}</div></div>
     </div>
-    ${renderJudgeStrip('คะแนนการประกวดขบวนพาเหรด', state.parade[sIdx], pRow)}
-    ${renderJudgeStrip('คะแนนการประกวดกองเชียร์', state.cheer[sIdx], cRow)}
+    ${renderJudgeStrip('คะแนนการประกวดขบวนพาเหรด', state.parade, state.parade[sIdx], pRow)}
+    ${renderJudgeStrip('คะแนนการประกวดกองเชียร์', state.cheer, state.cheer[sIdx], cRow)}
     <div>
       <div class="modal-sec-title">รายการรางวัลทั้งหมดที่ได้รับ (${schoolRecs.length} รายการ)</div>
       ${awardsHtml}
