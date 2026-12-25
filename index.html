@@ -513,6 +513,125 @@
   input[type="number"].score-in:hover:not(:disabled) { border-color: var(--border-strong); }
   input[type="number"].score-in:focus { border-color: #2563EB; }
 
+  /* PER-SHEET 10-INDICATOR EDITOR */
+  .sheet-picker-wrap {
+    margin-bottom: 14px;
+    padding: 12px 14px;
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+  .sheet-picker-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .sheet-picker-title {
+    font-family: var(--font-display);
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .sheet-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .sheet-pill {
+    min-height: 40px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s;
+  }
+  .sheet-pill:hover { border-color: var(--brand-mid); background: var(--surface-hover); }
+  .sheet-pill.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #FFFFFF;
+  }
+  .purple-picker .sheet-pill.active {
+    background: #5B21B6;
+    border-color: #5B21B6;
+  }
+  .sheet-pill .sp-dot {
+    font-size: 0.74rem;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--surface-hover);
+    color: var(--text-muted);
+  }
+  .sheet-pill.done .sp-dot { background: var(--success-soft); color: var(--success); }
+  .sheet-pill.active .sp-dot { background: rgba(255,255,255,0.22); color: #FFFFFF; }
+
+  .sheet-editor-card {
+    margin-top: 12px;
+    background: var(--surface);
+    border: 2px solid var(--brand-mid);
+    border-radius: var(--radius-md);
+    padding: 14px;
+  }
+  .purple-picker .sheet-editor-card { border-color: #6D28D9; }
+  .sheet-editor-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .sheet-editor-head h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  input[type="number"].ind-in {
+    width: 58px;
+    min-height: 40px;
+    padding: 3px;
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--text);
+    background: var(--input-bg);
+    font-variant-numeric: tabular-nums;
+  }
+  input[type="number"].ind-in:hover { border-color: var(--border-strong); }
+  input[type="number"].ind-in:focus { border-color: #2563EB; }
+  .table-wrap tr.ind-sec-row td {
+    background: var(--cheer-soft);
+    color: var(--cheer);
+    font-weight: 700;
+    text-align: left;
+    padding: 7px 12px;
+  }
+  .table-wrap tr.ind-sub-row td {
+    background: var(--surface-2);
+    font-weight: 700;
+    color: var(--text);
+  }
+  .table-wrap tr.ind-tot-row td {
+    background: var(--avg-bg);
+    color: var(--avg-text);
+    font-weight: 800;
+    font-size: 0.98rem;
+  }
+
   input[type="text"], input[type="search"], input[type="password"], select, textarea {
     width: 100%;
     min-height: 44px;
@@ -1484,6 +1603,7 @@
           <button type="button" class="btn btn-primary" onclick="printReportA4('parade')">พิมพ์ / PDF (A4 แนวนอน)</button>
         </div>
       </div>
+      <div id="paradeSheetBox"></div>
       <div class="table-wrap">
         <table id="paradeTable"></table>
       </div>
@@ -1504,6 +1624,7 @@
           <button type="button" class="btn btn-primary" onclick="printReportA4('cheer')">พิมพ์ / PDF (A4 แนวนอน)</button>
         </div>
       </div>
+      <div id="cheerSheetBox"></div>
       <div class="table-wrap">
         <table id="cheerTable" class="purple-table"></table>
       </div>
@@ -1910,9 +2031,40 @@ function interpretMean(m) {
   return 'น้อยที่สุด';
 }
 
+const PARADE_CRITERIA = [
+  'ความคิดสร้างสรรค์',
+  'ความสวยงามและความโดดเด่น',
+  'ความพร้อมเพรียงและความเป็นระเบียบ',
+  'การออกแบบเครื่องแต่งกาย',
+  'ป้ายและอุปกรณ์ประกอบขบวน',
+  'การจัดลำดับองค์ประกอบขบวน',
+  'ความหลากหลายของการนำเสนอ',
+  'ความร่วมมือและการมีส่วนร่วม',
+  'ความเหมาะสมของเนื้อหาและการนำเสนอ',
+  'ภาพรวมและความประทับใจ'
+];
+
+const CHEER_CRITERIA = [
+  '1. ความพร้อมเพรียงและความเป็นระเบียบ (เพลงบังคับ)',
+  '2. ความคิดสร้างสรรค์ (เพลงบังคับ)',
+  '3. ความสนุกสนานและความเร้าใจ (เพลงบังคับ)',
+  '4. บุคลิกภาพและความกระตือรือร้น (เพลงบังคับ)',
+  '5. การแต่งกายและอุปกรณ์ประกอบ (เพลงบังคับ)',
+  '6. ความต่อเนื่องในการเชียร์ (ตลอดวัน)',
+  '7. พลังเสียงและความพร้อมเพรียง (ตลอดวัน)',
+  '8. ความหลากหลายของคำเชียร์ (ตลอดวัน)',
+  '9. การมีส่วนร่วมและความสามัคคี (ตลอดวัน)',
+  '10. ความสนุกสนานและน้ำใจนักกีฬา (ตลอดวัน)'
+];
+
+let activeDetailSheet = { parade: null, cheer: null };
+
 function createDefaultState() {
   const parade = SCHOOLS.map(() => Array(DIRECTORS.length).fill(''));
   const cheer = SCHOOLS.map(() => Array(DIRECTORS.length).fill(''));
+  const makeDetails = () => Array.from({ length: DIRECTORS.length }, () =>
+    Array.from({ length: 10 }, () => Array(SCHOOLS.length).fill(''))
+  );
   const athletics = {};
   ATHLETICS_EVENTS.forEach(ev => {
     athletics[ev.id] = [
@@ -1927,7 +2079,7 @@ function createDefaultState() {
     team[ev.id] = Array.from({ length: ev.places }, () => ({ school: '', note: '' }));
     brackets[ev.id] = ev.matches.map(() => ({ scoreA: '', scoreB: '', winner: '', note: '' }));
   });
-  return { parade, cheer, athletics, team, brackets };
+  return { parade, cheer, paradeDetails: makeDetails(), cheerDetails: makeDetails(), athletics, team, brackets };
 }
 
 function sanitizeState(raw) {
@@ -1973,9 +2125,24 @@ function sanitizeState(raw) {
     });
   });
 
+  const sanitizeDetails = det => Array.from({ length: DIRECTORS.length }, (_, shIdx) => {
+    const sh = Array.isArray(det) && Array.isArray(det[shIdx]) ? det[shIdx] : [];
+    return Array.from({ length: 10 }, (__, crIdx) => {
+      const cr = Array.isArray(sh[crIdx]) ? sh[crIdx] : [];
+      return Array.from({ length: SCHOOLS.length }, (___, sIdx) => {
+        const v = cr[sIdx];
+        if (v === '' || v === null || v === undefined) return '';
+        const n = parseFloat(v);
+        return (!isNaN(n) && n >= 0 && n <= 10) ? String(v) : '';
+      });
+    });
+  });
+
   const clean = {
     parade: sanitizeMatrix(raw.parade),
     cheer: sanitizeMatrix(raw.cheer),
+    paradeDetails: sanitizeDetails(raw.paradeDetails),
+    cheerDetails: sanitizeDetails(raw.cheerDetails),
     athletics,
     team: def.team,
     brackets
@@ -2526,6 +2693,230 @@ function renderJudgeTable(type) {
   html += `</tbody>`;
   tbl.innerHTML = html;
   updateJudgeComputedCells(type);
+  renderSheetPickerAndEditor(type);
+}
+
+function getDetailKey(type) {
+  return type === 'cheer' ? 'cheerDetails' : 'paradeDetails';
+}
+
+function getCriteriaList(type) {
+  return type === 'cheer' ? CHEER_CRITERIA : PARADE_CRITERIA;
+}
+
+function openDetailSheet(type, sheetIdx) {
+  if (!isAdmin) return;
+  activeDetailSheet[type] = (activeDetailSheet[type] === sheetIdx) ? null : sheetIdx;
+  renderSheetPickerAndEditor(type);
+}
+
+function renderSheetPickerAndEditor(type) {
+  const box = document.getElementById(type + 'SheetBox');
+  if (!box) return;
+  if (!isAdmin) { box.innerHTML = ''; return; }
+
+  const detKey = getDetailKey(type);
+  const det = state[detKey] || [];
+  const activeIdx = activeDetailSheet[type];
+  const isCheer = type === 'cheer';
+
+  const pillsHtml = DIRECTORS.map(d => {
+    const sh = det[d.id] || [];
+    let filledSchools = 0;
+    for (let sIdx = 0; sIdx < SCHOOLS.length; sIdx++) {
+      let hasAny = false;
+      for (let c = 0; c < 10; c++) {
+        if (sh[c] && sh[c][sIdx] !== '') { hasAny = true; break; }
+      }
+      if (hasAny) filledSchools++;
+    }
+    const isAct = activeIdx === d.id;
+    const isDone = filledSchools === SCHOOLS.length;
+    const badgeTxt = filledSchools > 0 ? `${filledSchools}/8` : (d.id >= 8 ? 'สำรอง' : 'ว่าง');
+    return `<button type="button" class="sheet-pill ${isAct ? 'active' : ''} ${isDone ? 'done' : ''}" onclick="openDetailSheet('${type}', ${d.id})">
+      <span>${d.anonPlain}</span>
+      <span class="sp-dot num">${badgeTxt}</span>
+    </button>`;
+  }).join('');
+
+  let editorHtml = '';
+  if (activeIdx !== null && activeIdx >= 0 && activeIdx < DIRECTORS.length) {
+    const rowOrder = getJudgeRowOrder(type);
+    const criteria = getCriteriaList(type);
+    const sh = det[activeIdx] || [];
+    const buildCritRow = cIdx => `<tr>
+      <td class="num" style="width:44px;">${cIdx + 1}</td>
+      <td class="left" style="min-width:210px;">${escapeHtml(criteria[cIdx])}</td>
+      ${rowOrder.map(sIdx => {
+        const val = (sh[cIdx] && sh[cIdx][sIdx] !== undefined) ? sh[cIdx][sIdx] : '';
+        return `<td class="score-cell">
+          <input type="number" class="ind-in" min="0" max="10" step="0.5"
+            id="${type}-ind-${activeIdx}-${cIdx}-${sIdx}"
+            aria-label="${DIRECTORS[activeIdx].anonPlain} ข้อ ${cIdx + 1} ${SCHOOLS[sIdx]}"
+            value="${escapeHtml(val)}"
+            onkeydown="handleIndKey(event, '${type}', ${activeIdx}, ${cIdx}, ${sIdx})"
+            oninput="updateIndicatorScore('${type}', ${activeIdx}, ${cIdx}, ${sIdx}, this)"
+            onblur="revertBadIndInput('${type}', ${activeIdx}, ${cIdx}, ${sIdx}, this)">
+        </td>`;
+      }).join('')}
+    </tr>`;
+
+    let bodyRows = '';
+    if (isCheer) {
+      bodyRows += `<tr class="ind-sec-row"><td colspan="${2 + rowOrder.length}">ส่วนที่ 1 การประกวดกองเชียร์ตามเพลงบังคับ (ข้อ 1–5 • เต็ม 50 คะแนน)</td></tr>`;
+      bodyRows += [0,1,2,3,4].map(buildCritRow).join('');
+      bodyRows += `<tr class="ind-sub-row"><td colspan="2" class="left">รวมส่วนที่ 1 (เต็ม 50)</td>${rowOrder.map(sIdx => `<td class="num" id="${type}-ind-p1-${activeIdx}-${sIdx}">-</td>`).join('')}</tr>`;
+      bodyRows += `<tr class="ind-sec-row"><td colspan="${2 + rowOrder.length}">ส่วนที่ 2 การเชียร์ตลอดการแข่งขัน (ข้อ 6–10 • เต็ม 50 คะแนน)</td></tr>`;
+      bodyRows += [5,6,7,8,9].map(buildCritRow).join('');
+      bodyRows += `<tr class="ind-sub-row"><td colspan="2" class="left">รวมส่วนที่ 2 (เต็ม 50)</td>${rowOrder.map(sIdx => `<td class="num" id="${type}-ind-p2-${activeIdx}-${sIdx}">-</td>`).join('')}</tr>`;
+    } else {
+      bodyRows += criteria.map((_, cIdx) => buildCritRow(cIdx)).join('');
+    }
+    bodyRows += `<tr class="ind-tot-row"><td colspan="2" class="left">รวมคะแนน ${DIRECTORS[activeIdx].anonPlain} (เต็ม 100 • ส่งเข้าตารางรวมอัตโนมัติ)</td>${rowOrder.map(sIdx => `<td class="num" id="${type}-ind-tot-${activeIdx}-${sIdx}">-</td>`).join('')}</tr>`;
+
+    editorHtml = `
+      <div class="sheet-editor-card">
+        <div class="sheet-editor-head">
+          <div>
+            <h3>กรอกคะแนนรายตัวชี้วัด — ${DIRECTORS[activeIdx].anonPlain} (เต็มข้อละ 10 คะแนน)</h3>
+            <div class="hint">กด <strong>Enter</strong> เพื่อเลื่อนลงข้อถัดไปของโรงเรียนเดียวกัน • ระบบรวมคะแนนเต็ม 100 ส่งเข้าตารางสรุปด้านล่างอัตโนมัติ</div>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-danger" onclick="clearDetailSheet('${type}', ${activeIdx})">ล้างคะแนน${DIRECTORS[activeIdx].anonPlain}</button>
+            <button type="button" class="btn btn-outline" onclick="openDetailSheet('${type}', ${activeIdx})">ปิดหน้าต่างกรอกรายใบ</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="${isCheer ? 'purple-table' : ''}">
+            <thead>
+              <tr>
+                <th style="width:44px;">ข้อ</th>
+                <th style="min-width:210px;">ตัวชี้วัด (เต็ม 10)</th>
+                ${rowOrder.map(sIdx => {
+                  const shortName = SCHOOLS[sIdx].replace('โรงเรียน', '');
+                  const sub = isCheer ? `<div style="font-size:0.75rem;font-weight:500;opacity:0.9;">${CHEER_TENT_LABELS[sIdx]}</div>` : '';
+                  return `<th style="min-width:74px;">${escapeHtml(shortName)}${sub}</th>`;
+                }).join('')}
+              </tr>
+            </thead>
+            <tbody>${bodyRows}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  box.className = `sheet-picker-wrap ${isCheer ? 'purple-picker' : ''}`;
+  box.innerHTML = `
+    <div class="sheet-picker-head">
+      <div class="sheet-picker-title">กรอกคะแนนรายใบตามตัวชี้วัด 10 ข้อ (คลิกเลือกใบที่ต้องการกรอก — ระบบรวมเต็ม 100 ให้อัตโนมัติ)</div>
+    </div>
+    <div class="sheet-pills">${pillsHtml}</div>
+    ${editorHtml}
+  `;
+
+  if (activeIdx !== null) updateDetailSheetTotals(type, activeIdx);
+}
+
+function handleIndKey(e, type, sheetIdx, critIdx, sIdx) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    const order = getJudgeRowOrder(type);
+    if (critIdx + 1 < 10) {
+      const el = document.getElementById(`${type}-ind-${sheetIdx}-${critIdx + 1}-${sIdx}`);
+      if (el) { el.focus(); el.select(); }
+    } else {
+      const pos = order.indexOf(sIdx);
+      const nextSchool = (pos >= 0 && pos + 1 < order.length) ? order[pos + 1] : order[0];
+      const el = document.getElementById(`${type}-ind-${sheetIdx}-0-${nextSchool}`);
+      if (el) { el.focus(); el.select(); }
+    }
+  }
+}
+
+function updateIndicatorScore(type, sheetIdx, critIdx, sIdx, el) {
+  if (!isAdmin) return;
+  if (el.validity && el.validity.badInput) return;
+  const detKey = getDetailKey(type);
+  const val = el.value.trim();
+  if (val !== '') {
+    const n = parseFloat(val);
+    if (isNaN(n) || n < 0 || n > 10) {
+      showToast('กรุณากรอกคะแนนตัวชี้วัดระหว่าง 0 ถึง 10');
+      el.value = state[detKey][sheetIdx][critIdx][sIdx];
+      return;
+    }
+  }
+  state[detKey][sheetIdx][critIdx][sIdx] = val;
+
+  // Recompute sum (0-100) for this (sheetIdx, sIdx) and sync to main matrix
+  const sh = state[detKey][sheetIdx];
+  let sum = 0;
+  let hasAny = false;
+  for (let c = 0; c < 10; c++) {
+    const v = sh[c][sIdx];
+    if (v !== '' && v !== null && v !== undefined) {
+      const num = parseFloat(v);
+      if (!isNaN(num)) { sum += num; hasAny = true; }
+    }
+  }
+  const totalStr = hasAny ? formatJudgeScore(sum) : '';
+  state[type][sIdx][sheetIdx] = totalStr;
+  const mainIn = document.getElementById(`${type}-in-${sIdx}-${sheetIdx}`);
+  if (mainIn) mainIn.value = totalStr;
+
+  saveState();
+  updateDetailSheetTotals(type, sheetIdx);
+  updateJudgeComputedCells(type);
+  refreshSummaries();
+}
+
+function revertBadIndInput(type, sheetIdx, critIdx, sIdx, el) {
+  if (el.validity && el.validity.badInput) {
+    el.value = state[getDetailKey(type)][sheetIdx][critIdx][sIdx];
+  }
+}
+
+function updateDetailSheetTotals(type, sheetIdx) {
+  const sh = state[getDetailKey(type)][sheetIdx] || [];
+  const isCheer = type === 'cheer';
+  SCHOOLS.forEach((_, sIdx) => {
+    let p1 = 0, p2 = 0, has1 = false, has2 = false;
+    for (let c = 0; c < 10; c++) {
+      const v = sh[c] && sh[c][sIdx];
+      if (v !== '' && v !== null && v !== undefined) {
+        const n = parseFloat(v);
+        if (!isNaN(n)) {
+          if (c < 5) { p1 += n; has1 = true; } else { p2 += n; has2 = true; }
+        }
+      }
+    }
+    if (isCheer) {
+      const e1 = document.getElementById(`${type}-ind-p1-${sheetIdx}-${sIdx}`);
+      const e2 = document.getElementById(`${type}-ind-p2-${sheetIdx}-${sIdx}`);
+      if (e1) e1.textContent = has1 ? formatJudgeScore(p1) : '-';
+      if (e2) e2.textContent = has2 ? formatJudgeScore(p2) : '-';
+    }
+    const et = document.getElementById(`${type}-ind-tot-${sheetIdx}-${sIdx}`);
+    if (et) et.textContent = (has1 || has2) ? formatJudgeScore(p1 + p2) : '-';
+  });
+}
+
+function clearDetailSheet(type, sheetIdx) {
+  if (!isAdmin) return;
+  const label = DIRECTORS[sheetIdx].anonPlain;
+  if (!confirm(`ต้องการล้างคะแนนตัวชี้วัดและผลรวมของ ${label} ทั้ง 8 โรงเรียนใช่หรือไม่?`)) return;
+  const detKey = getDetailKey(type);
+  for (let c = 0; c < 10; c++) {
+    state[detKey][sheetIdx][c] = Array(SCHOOLS.length).fill('');
+  }
+  for (let sIdx = 0; sIdx < SCHOOLS.length; sIdx++) {
+    state[type][sIdx][sheetIdx] = '';
+  }
+  saveState();
+  renderJudgeTable(type);
+  refreshSummaries();
+  showToast(`ล้างคะแนน ${label} เรียบร้อยแล้ว`);
 }
 
 function handleScoreKey(e, type, sIdx, dIdx) {
