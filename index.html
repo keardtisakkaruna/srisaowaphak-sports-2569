@@ -1497,7 +1497,7 @@
       <div class="card-header">
         <div>
           <h2>รวมคะแนนการประกวดกองเชียร์ (เพลงบังคับ 50 + ตลอดวัน 50 = 100 คะแนน)</h2>
-          <div class="hint">กรอกคะแนนตามหมายเลข <strong>ใบที่ 1 – 10</strong> (ไม่ระบุชื่อกรรมการ • ใบที่ 9–10 เผื่อสำรอง • หารเฉลี่ยตามจำนวนใบที่กรอกจริงอัตโนมัติ)</div>
+          <div class="hint">เรียงรายชื่อโรงเรียนตาม <strong>ตำแหน่งเต็นท์ 1–4 (ซ้าย → ขวา)</strong> ตรงกับใบให้คะแนน (ใบที่ 1–10) เพื่อความสะดวกในการกรอก • หารเฉลี่ยตามจำนวนใบที่กรอกจริงอัตโนมัติ</div>
         </div>
         <div class="btn-group">
           <button type="button" class="btn btn-png" onclick="exportReportPNG('cheer')">บันทึกรูปภาพ (.PNG)</button>
@@ -2447,12 +2447,28 @@ function formatTiedScoreSummary(winners) {
   return `เฉลี่ย ${winners[0].avg.toFixed(2)} คะแนน (${cntTxt})`;
 }
 
+// Cheer display order matches the 4 on-site tents (Left -> Right from Command Center):
+// Tent 1: วัดลำบัว (0), วัดหนองโรง (3) | Tent 2: วัดหนองตะเฆ่ (7), บ้านคลองห้าฯ (1)
+// Tent 3: อนุบาลหนองแคฯ (5), วัดคลองห้า (4) | Tent 4: วัดราษฎร์บำรุง (2), วัดกุ่มหักฯ (6)
+const CHEER_DISPLAY_ORDER = [0, 3, 7, 1, 5, 4, 2, 6];
+const CHEER_TENT_LABELS = {
+  0: 'เต็นท์ 1', 3: 'เต็นท์ 1',
+  7: 'เต็นท์ 2', 1: 'เต็นท์ 2',
+  5: 'เต็นท์ 3', 4: 'เต็นท์ 3',
+  2: 'เต็นท์ 4', 6: 'เต็นท์ 4'
+};
+
+function getJudgeRowOrder(type) {
+  return type === 'cheer' ? CHEER_DISPLAY_ORDER : SCHOOLS.map((_, i) => i);
+}
+
 function renderJudgeTable(type) {
   const typeLabel = type === 'parade' ? 'ขบวนพาเหรด' : 'กองเชียร์';
   const tbl = document.getElementById(type + 'Table');
   const matrix = state[type];
   const visibleCols = isAdmin ? DIRECTORS.map(d => d.id) : getVisibleJudgeIndices(matrix);
   const colCount = visibleCols.length;
+  const rowOrder = getJudgeRowOrder(type);
   const judgeGroupHeader = isAdmin
     ? `คะแนนจากใบให้คะแนนคณะกรรมการ (ใบที่ 1–${colCount} • ใบที่ 9–10 เผื่อสำรอง • เต็มใบละ 100 คะแนน)`
     : `คะแนนจากใบให้คะแนนคณะกรรมการ (ใบที่ 1–${colCount} • เต็มใบละ 100 คะแนน)`;
@@ -2461,7 +2477,7 @@ function renderJudgeTable(type) {
   let html = `
     <thead>
       <tr>
-        <th rowspan="2" style="width:46px;">ที่</th>
+        <th rowspan="2" style="width:${type === 'cheer' ? '78px' : '46px'};">${type === 'cheer' ? 'เต็นท์' : 'ที่'}</th>
         <th rowspan="2" style="min-width:170px;">โรงเรียน</th>
         <th colspan="${colCount}">${judgeGroupHeader}</th>
         <th rowspan="2" style="width:74px;">รวม</th>
@@ -2478,9 +2494,11 @@ function renderJudgeTable(type) {
     </thead>
     <tbody>
   `;
-  SCHOOLS.forEach((sc, sIdx) => {
+  rowOrder.forEach((sIdx, visIdx) => {
+    const sc = SCHOOLS[sIdx];
+    const rowLabel = type === 'cheer' ? CHEER_TENT_LABELS[sIdx] : String(visIdx + 1);
     html += `<tr>
-      <td class="num">${sIdx + 1}</td>
+      <td class="num">${rowLabel}</td>
       <td class="left">${escapeHtml(sc)}</td>
       ${visibleCols.map(dIdx => {
         const d = DIRECTORS[dIdx];
@@ -2513,8 +2531,11 @@ function renderJudgeTable(type) {
 function handleScoreKey(e, type, sIdx, dIdx) {
   if (e.key === 'Enter') {
     e.preventDefault();
-    const nextRow = (sIdx + 1) < SCHOOLS.length ? sIdx + 1 : 0;
-    const nextCol = (sIdx + 1) < SCHOOLS.length ? dIdx : (dIdx + 1) % DIRECTORS.length;
+    const order = getJudgeRowOrder(type);
+    const pos = order.indexOf(sIdx);
+    const hasNext = pos >= 0 && (pos + 1) < order.length;
+    const nextRow = hasNext ? order[pos + 1] : order[0];
+    const nextCol = hasNext ? dIdx : (dIdx + 1) % DIRECTORS.length;
     const nextEl = document.getElementById(`${type}-in-${nextRow}-${nextCol}`);
     if (nextEl) { nextEl.focus(); nextEl.select(); }
   }
@@ -3172,10 +3193,11 @@ function buildPrintSheetConfig(kind, param) {
             </tr>
           </thead>
           <tbody>
-            ${SCHOOLS.map((sc, sIdx) => {
+            ${getJudgeRowOrder(isCheer ? 'cheer' : 'parade').map((sIdx, visIdx) => {
+              const sc = SCHOOLS[sIdx];
               const r = res.rows[sIdx];
               return `<tr>
-                <td>${sIdx + 1}</td>
+                <td>${isCheer ? CHEER_TENT_LABELS[sIdx] : (visIdx + 1)}</td>
                 <td class="left">${escapeHtml(sc)}</td>
                 ${visCols.map(dIdx => `<td>${formatJudgeScore(matrix[sIdx][dIdx])}</td>`).join('')}
                 <td>${r.sum !== null ? r.sum.toFixed(2) : '-'}</td>
